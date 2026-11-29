@@ -23,7 +23,7 @@ logBoth = True # Whether you are planning to save log-normalized data
 output_type = 'phoneme' # What is output by the transformer. Other options are 'char' and 'both'
 saveData = False
 
-holdout_condition = 1 # 0 = train on 15, holdout next 5, 1 = train on 12, holdout next 8
+holdout_condition = 0 # 0 = train on 15, holdout next 5, 1 = train on 12, holdout next 8
 
 if server == 'towneib':
     root = '/home/towneib/ece553_reproducibility_challenge'
@@ -165,6 +165,7 @@ if year == '25':
 
             # Check for existence of the data_val.hdf5 file before executing the rest of the code
             if(not os.path.exists(dataDir + '/' + sessionNames[dayIdx] + '/data_val.hdf5')):
+                print(f"Placing {sessionNames[dayIdx]} in test/comp ({len(testDataset1['sentenceDat'])} train, 0 val)")
                 continue
 
             # Check to see if the current day is in specific_blocks, update blocklist if so
@@ -189,6 +190,7 @@ if year == '25':
 
             # Check for existence of the data_test.hdf5 file before executing the rest of the code
             if(not os.path.exists(dataDir + '/' + sessionNames[dayIdx] + '/data_val.hdf5')):
+                print(f"Placing {sessionNames[dayIdx]} in train ({len(trainDataset1['sentenceDat'])} train, 0 val)")
                 continue
 
             # Check to see if the current day is in specific_blocks, update blocklist if so
