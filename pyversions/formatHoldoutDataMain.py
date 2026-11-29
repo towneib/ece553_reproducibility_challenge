@@ -21,9 +21,9 @@ server = 'towneib' # Current user
 year = '25' # Year of the competition
 logBoth = True # Whether you are planning to save log-normalized data
 output_type = 'phoneme' # What is output by the transformer. Other options are 'char' and 'both'
-saveData = False
+saveData = True
 
-holdout_condition = 0 # 0 = train on 15, holdout next 5, 1 = train on 12, holdout next 8
+holdout_condition = 3 # 0 = train on 15, holdout next 5, 1 = train on 12, holdout next 8, 2 and 3 are extended version of 0 and 1, respectively, made for the '25 data
 
 if server == 'towneib':
     root = '/home/towneib/ece553_reproducibility_challenge'

@@ -67,16 +67,16 @@ testDatasets = []  # Validation (I know the variable says "test", but this is ju
 competitionDatasets = [] # Test
 for date in np.unique(onlysb['Date']):
     if date in trainblocks.keys():
-        traindataset = h2.getDataset(dataDir + '/t15.' + date.replace("-", ".") + '/data_train.hdf5', trainblocks[date], logBoth, isHoldout=False)
+        traindataset = h2.getDataset(dataDir + '/t15.' + date.replace("-", ".") + '/data_train.hdf5', trainblocks[date], isHoldout=False)
         trainDatasets.append(traindataset)
         print("Adding " + date + " blocks " + np.array2string(np.unique(traindataset['blockNums']), separator = ", ") + " to training set")
     
     if date in valtestblocks.keys():
-        testDataset = h2.getDataset(dataDir + '/t15.' + date.replace("-", ".") + '/data_val.hdf5', valtestblocks[date], logBoth, isHoldout=False)
+        testDataset = h2.getDataset(dataDir + '/t15.' + date.replace("-", ".") + '/data_val.hdf5', valtestblocks[date], isHoldout=False)
         testDatasets.append(testDataset)
         print("Adding " + date + " blocks " + np.array2string(np.unique(testDataset['blockNums']), separator = ", ") + " to test (validation) set")
 
-        competitionDataset = h2.getDataset(dataDir + '/t15.' + date.replace("-", ".") + '/data_test.hdf5', valtestblocks[date], logBoth, isHoldout=True)
+        competitionDataset = h2.getDataset(dataDir + '/t15.' + date.replace("-", ".") + '/data_test.hdf5', valtestblocks[date], isHoldout=True)
         competitionDatasets.append(competitionDataset)
         print("Adding " + date + " blocks " + np.array2string(np.unique(competitionDataset['blockNums']), separator = ", ") + " to competition (test) set")
 
