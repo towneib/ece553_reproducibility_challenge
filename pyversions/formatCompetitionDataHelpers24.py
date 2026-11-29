@@ -169,6 +169,8 @@ def loadFeaturesAndNormalize(sessionPath, logBoth):
         #get time series of TX and spike power for this trial
         #first 128 columns = area 6v only
         if logBoth:
+            if(not np.all(dat['tx1'][0, i][:, 0:128] >= 0) or not np.all(dat['spikePow'][0, i][:, 0:128])):
+                print("Oopsies")
             tx_crossings = np.log1p(dat['tx1'][0, i][:, 0:128])
             log_pow = np.log(dat['spikePow'][0,i][:,0:128])
             features = np.concatenate([tx_crossings, log_pow], axis=1)
@@ -203,7 +205,7 @@ def loadFeaturesAndNormalize(sessionPath, logBoth):
     # later code breaks or something if int64s are used.
     # The output is blocks, a list of length (number of unique blocks) where each entry is an array of the corresponding trials
     # that were recorded in that block. This will be used for blockwise featured normalization.
-    # EACH BLOCK SEEMS TO HAVE A MAXIMUM OF TWENTY SENTENCES IN IT
+    # Each block can have 20 to 50 sentences in it according to the info in the .txt files on Dryad
     for b in range(len(blockList)):
         sentIdx = np.argwhere(blockNums==blockList[b])
         sentIdx = sentIdx[:,0].astype(np.int32)

@@ -18,9 +18,10 @@ Set data and save directories
 """
 
 server = 'towneib' # Current user
-year = '24' # Year of the competition
+year = '25' # Year of the competition
 logBoth = True # Whether you are planning to save log-normalized data
 output_type = 'phoneme' # What is output by the transformer. Other options are 'char' and 'both'
+saveData = False
 
 holdout_condition = 1 # 0 = train on 15, holdout next 5, 1 = train on 12, holdout next 8
 
@@ -32,12 +33,9 @@ if server == 'towneib':
             dataSave = root + f'/brain2text24/data_log_both/holdout_data_cond{holdout_condition}_log_both.pkl'
         else:
             dataSave = root + f'/brain2text24/data/holdout_data_cond{holdout_condition}.pkl'
-    elif year == '25': # NOT FULLY IMPLEMENTED
+    elif year == '25':
         dataDir = root + '/brain2text25/hdf5_data_final' # Directly downloaded from Dryad
-        if logBoth:
-                dataSave = root + '/brain2text25/holdout_data_log_both'
-        else:
-                dataSave = root + '/brain2text25/holdout_data'
+        dataSave = root + f'/brain2text25/data/holdout_data_cond{holdout_condition}.pkl'
 
 if output_type == 'char':
     dataSave = f"{dataSave}_char"
@@ -65,8 +63,39 @@ if year == '24':
     # One of the blocks in formatCompetitionData.ipynb also skipped 06.23 because it is a silent speaking day, but that results in only having 14 training days instead
     # of 15, so I'm including it for now to match what the text of the paper says. One of the other blocks in the .ipynb did include it, so I'm just going with it.
     skip_days = ['07.29', '08.18', '08.23', '08.25']
+
+    # Select which days will be the heldout days based on the holdout condition (these dates match those used in the paper. It can be confirmed by looking at the
+    # x-axes of Figure 2's panels and seeing if the tick marks line up with the dates)
+    if holdout_condition == 0:
+        evaluation_days = ['07.21', '07.27', '08.02', '08.11', '08.13'] 
+    if holdout_condition == 1:
+        evaluation_days = ['06.28', '07.05', '07.14', '07.21', '07.27', '08.02', '08.11', '08.13'] 
+
+
 elif year == '25':
-     sessionNames = ['t15.2025.04.13']
+    sessionNames = ['t15.2023.08.11', 't15.2023.08.25', 't15.2023.09.24', 't15.2023.10.08', 't15.2023.10.22', 't15.2023.11.19', 't15.2023.12.10', 't15.2024.03.03', 't15.2024.04.25', 't15.2024.07.19',
+    't15.2025.01.12', 't15.2025.04.13', 't15.2023.08.13', 't15.2023.08.27', 't15.2023.09.29', 't15.2023.10.13', 't15.2023.11.03', 't15.2023.11.26', 't15.2023.12.17', 't15.2024.03.08', 't15.2024.04.28',
+    't15.2024.07.21', 't15.2025.03.14', 't15.2023.08.18', 't15.2023.09.01', 't15.2023.10.01', 't15.2023.10.15', 't15.2023.11.04', 't15.2023.12.03', 't15.2023.12.29', 't15.2024.03.15', 't15.2024.05.10',
+    't15.2024.07.28', 't15.2025.03.16', 't15.2023.08.20', 't15.2023.09.03', 't15.2023.10.06', 't15.2023.10.20', 't15.2023.11.17', 't15.2023.12.08', 't15.2024.02.25', 't15.2024.03.17', 't15.2024.06.14',
+    't15.2025.01.10', 't15.2025.03.30']
+
+    # Skipping the days that have non switchboard, opentext, or 50-word as train or val data to be semi-consistent with the '24 data/what the paper did
+    # Skipping 03.03, 04.25, and 04.28 so the test days only have switchboard train and test data like in the original paper
+    skip_days = ['10.22', '11.03', '11.04', '11.17', '11.19', '11.26', '12.03', '12.08', '12.10', '12.17', '12.29', '03.03', '04.25', '04.28'] 
+
+    # Select which days will be heldout based on the holdout condition
+    if holdout_condition == 0: # Train on 15 days, eval on 5 later ones (they aren't the exact next five because I wanted ones that were only switchboard for consistency)
+        evaluation_days = ['10.20', '02.25', '03.08', '03.15', '03.17']
+        specific_testblocks = {'10.13': [5], '10.20': [-99]} # Keeping only the blocks of the val data that are switchboard, opentext, or 50-word for training -> -99 means skip the set entirely
+    if holdout_condition == 1: # Train on 12 days, eval on 8 later ones (they aren't the exact next eight because I wanted ones that were only switchboard for consistency)
+        evaluation_days = ['10.08', '10.13', '10.15', '10.20', '02.25', '03.08', '03.15', '03.17']
+        specific_testblocks = {'10.08': [-99], '10.13': [5], '10.15': [10], '10.20': [-99]} # Keeping only the blocks of the data that are switchboard for test now that these days are in the evaluation set -> -99 means skip the set entirely
+    if holdout_condition == 2: # Train on 15 days, eval on condition 0 ones + the rest that are switchboard until the end
+        evaluation_days = ['10.20', '02.25', '03.08', '03.15', '03.17', '05.10', '06.14', '07.19', '07.21', '07.28', '01.10', '01.12', '03.14', '03.16', '03.30', '04.13']
+        specific_testblocks = {'10.13': [5], '10.20': [-99]}
+    if holdout_condition == 3: # Train on 12 days, eval on condition 1 ones + the rest that are switchboard until the end
+        evaluation_days = ['10.08', '10.13', '10.15', '10.20', '02.25', '03.08', '03.15', '03.17', '05.10', '06.14', '07.19', '07.21', '07.28', '01.10', '01.12', '03.14', '03.16', '03.30', '04.13']
+        specific_testblocks = {'10.08': [-99], '10.13': [5], '10.15': [10], '10.20': [-99]}
 
 sessionNames.sort()
 
@@ -75,12 +104,6 @@ testDatasets = []
 competitionDatasets = []
 
 if year == '24':
-    # Select which days will be the heldout days based on the holdout condition (these dates match those used in the paper. It can be confirmed by looking at the
-    # x-axes of Figure 2's panels and seeing if the tick marks line up with the dates)
-    if holdout_condition == 0:
-        evaluation_days = ['07.21', '07.27', '08.02', '08.11', '08.13'] 
-    if holdout_condition == 1:
-        evaluation_days = ['06.28', '07.05', '07.14', '07.21', '07.27', '08.02', '08.11', '08.13'] 
 
     # Variables to count how many days have been added to each split
     trainCount = 0
@@ -117,6 +140,73 @@ if year == '24':
                 
     print("Training days: ", trainCount)
     print("Eval days: ", evalCount)
+
+# Not all of the days have val/test data, so check for the existence of the file prior to trying to load the data_val.hdf5 file
+if year == '25':
+
+    # Variables to count how many days have been added to each split
+    trainCount = 0
+    evalCount = 0
+    for dayIdx in range(len(sessionNames)): # Most of the following code is adapted from the author's formatCompetitionData.ipynb file
+
+        if sessionNames[dayIdx][-5:] in skip_days: # Checks if the last five characters of the session name (== MM.DD) is in skip_days
+            print("Skipping day: ", sessionNames[dayIdx][-5:])
+            continue
+            
+        if sessionNames[dayIdx][-5:] in evaluation_days: # Check if the current day is in the list of heldout days            
+            
+            evalCount += 1 # Count the number of eval days to make sure things worked
+            
+            # Use all blocks for the data_train files (there isn't a case where we need to exclude blocks like there is for the val data)
+            blocklist = None
+           
+            # Put both train and val data for held-out days into "test (really val)" as done in the original paper.
+            testDataset1 = h2.getDataset(dataDir + '/' + sessionNames[dayIdx] + '/data_train.hdf5', blocklist, False, output_type=output_type)
+
+            # Check for existence of the data_val.hdf5 file before executing the rest of the code
+            if(not os.path.exists(dataDir + '/' + sessionNames[dayIdx] + '/data_val.hdf5')):
+                continue
+
+            # Check to see if the current day is in specific_blocks, update blocklist if so
+            if(sessionNames[dayIdx][-5:] in specific_testblocks.keys()):
+                blockList = specific_testblocks[sessionNames[dayIdx][-5:]]
+
+            testDataset2 = h2.getDataset(dataDir + '/' + sessionNames[dayIdx] + '/data_val.hdf5', blocklist, False, output_type=output_type)
+            testDataset = h.combine_dicts(testDataset1, testDataset2)
+            testDatasets.append(testDataset)
+
+            print(f"Placing {sessionNames[dayIdx]} in test/comp ({len(testDataset1['sentenceDat'])} train, {len(testDataset2['sentenceDat'])} val)")
+            
+        else: # If the day isn't heldout or skipped, it must be a training day
+            
+            trainCount += 1
+
+            # Use all blocks for the data_train files (there isn't a case where we need to exclude blocks like there is for the val data)
+            blocklist = None
+            
+            # Put both train and val data for non held-out days into train like done in the paper
+            trainDataset1 = h2.getDataset(dataDir + '/' + sessionNames[dayIdx] + '/data_train.hdf5', blocklist, False, output_type=output_type)
+
+            # Check for existence of the data_test.hdf5 file before executing the rest of the code
+            if(not os.path.exists(dataDir + '/' + sessionNames[dayIdx] + '/data_val.hdf5')):
+                continue
+
+            # Check to see if the current day is in specific_blocks, update blocklist if so
+            if(sessionNames[dayIdx][-5:] in specific_testblocks.keys()):
+                blockList = specific_testblocks[sessionNames[dayIdx][-5:]]
+
+            trainDataset2 = h2.getDataset(dataDir + '/' + sessionNames[dayIdx] + '/data_val.hdf5', blocklist, False, output_type=output_type)
+            trainDataset = h.combine_dicts(trainDataset1, trainDataset2) 
+            trainDatasets.append(trainDataset)
+
+            print(f"Placing {sessionNames[dayIdx]} in train ({len(trainDataset1['sentenceDat'])} train, {len(trainDataset2['sentenceDat'])} val)")
+
+        # For the conditions that don't use all of the remaining days, exit after adding the last evaluation day
+        if (holdout_condition == 0 or holdout_condition == 1) and sessionNames[dayIdx][-5:] == evaluation_days[-1]:
+            break
+
+    print("Training days: ", trainCount)
+    print("Eval days: ", evalCount)    
         
 
 # Calculate the splits by summing the lengths of the 'sentence_dat' arrays for all datasets in each list of datasets
@@ -136,12 +226,13 @@ for idx, val in enumerate(num_val):
 
 
 # Package up the results and save them accordingly
-print("Saving results...")
-allDatasets = {}
-allDatasets['train'] = trainDatasets
-allDatasets['test'] = testDatasets
-with open(dataSave, 'wb') as handle:
-    pickle.dump(allDatasets, handle)
+if saveData == True:
+    print("Saving results...")
+    allDatasets = {}
+    allDatasets['train'] = trainDatasets
+    allDatasets['test'] = testDatasets
+    with open(dataSave, 'wb') as handle:
+        pickle.dump(allDatasets, handle)
 
 print("DONE")
 

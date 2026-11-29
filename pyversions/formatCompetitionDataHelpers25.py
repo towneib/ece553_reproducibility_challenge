@@ -125,15 +125,17 @@ def idToChar(i: int) -> str:
     
 # Take in path to h5py file, list of blocks to include in loaded features, whether to log-normalize features, if data is heldout
 # The last param is important because the heldout data has a ton of parameters filled with arrays of 'None' which REALLY breaks things
-def loadFeaturesAndNormalize(sessionPath, blocklist, logBoth, isHoldout):
+def loadFeaturesAndNormalize(sessionPath, blocklist, isHoldout):
 
     # Load data from .mat file
     dat = load_h5py_file(sessionPath)
 
-    # Take out the blocks we don't want
-    blockmask = [dat['block_num'][i] in blocklist for i in range(0, len(dat['block_num']))]
-    for key in dat.keys():
-        dat[key] = [dat[key][x] for x in range(0,len(dat[key])) if blockmask[x] == True]
+    # If blocklist == None, just use all of the blocks
+    if(blocklist is not None):
+        # Take out the blocks we don't want
+        blockmask = [dat['block_num'][i] in blocklist for i in range(0, len(dat['block_num']))]
+        for key in dat.keys():
+            dat[key] = [dat[key][x] for x in range(0,len(dat[key])) if blockmask[x] == True]
     # Set up new lists to be added to the data structure
     input_features = []
     transcriptions = []
@@ -144,15 +146,13 @@ def loadFeaturesAndNormalize(sessionPath, blocklist, logBoth, isHoldout):
     # The 25' data comes with a lot of these things already, so I just need to pick the electrodes I want
     # for the features and put things from existing matrices and lists into the ones the '24 code has defined
     # so it can be reused (even if the implementation is super inefficient)
-    #collect area 6v tx1 and spikePow features
+    # collect area 6v tx1 and spikePow features
+
+    # NOTE: The data is already z-score normalized based on the preceding 20 trials, so trying to do logBoth will throw runtime warnigns!!!!!!!
     for i in range(n_trials):    
         
         # Order: 0-63 ==> Ventral 6v Tx, 64-127 ==> Ventral 6v SBP, 128-191 ==> Dorsal 6v Tx, 192-255 ==> Dorsal 6v SBP
-        if logBoth:
-            # The original code took log1p of Tx and normal log of SBPs
-            features = np.concatenate([np.log1p(dat['neural_features'][i][:, 0:64]), np.log(dat['neural_features'][i][:, 256:320]), np.log1p(dat['neural_features'][i][:, 192:256]), np.log(dat['neural_features'][i][:, 448:512])], axis = 1)
-        else:
-            features = np.concatenate([dat['neural_features'][i][:, 0:64], dat['neural_features'][i][:, 256:320], dat['neural_features'][i][:, 192:256], dat['neural_features'][i][:, 448:512]], axis = 1)
+        features = np.concatenate([dat['neural_features'][i][:, 0:64], dat['neural_features'][i][:, 256:320], dat['neural_features'][i][:, 192:256], dat['neural_features'][i][:, 448:512]], axis = 1)
 
         input_features.append(features)
         
@@ -183,7 +183,7 @@ def loadFeaturesAndNormalize(sessionPath, blocklist, logBoth, isHoldout):
     # later code breaks or something if int64s are used.
     # The output is blocks, a list of length (number of unique blocks) where each entry is an array of the corresponding trials
     # that were recorded in that block. This will be used for blockwise featured normalization.
-    # EACH BLOCK SEEMS TO HAVE A MAXIMUM OF TWENTY SENTENCES IN IT ==> For the '25 set, each block as a maximum of 50 sentences, NOT 20 like the '24 set did
+    # Each block can have 20 to 50 sentences in it according to the info in the .txt files on Dryad
     for b in range(len(blockList)):
         sentIdx = np.argwhere(blockNums==blockList[b])
         sentIdx = sentIdx[:,0].astype(np.int32)
@@ -223,8 +223,8 @@ def loadFeaturesAndNormalize(sessionPath, blocklist, logBoth, isHoldout):
     return session_data
 
 
-def getDataset(fileName, blocklist, logBoth, isHoldout, output_type="phoneme"):
-    session_data = loadFeaturesAndNormalize(fileName, blocklist, logBoth, isHoldout)
+def getDataset(fileName, blocklist, isHoldout, output_type="phoneme"):
+    session_data = loadFeaturesAndNormalize(fileName, blocklist, isHoldout)
 
     allDat = []
     trueSentences = []

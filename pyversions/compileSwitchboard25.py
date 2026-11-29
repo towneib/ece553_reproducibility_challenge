@@ -81,9 +81,9 @@ for date in np.unique(onlysb['Date']):
         print("Adding " + date + " blocks " + np.array2string(np.unique(competitionDataset['blockNums']), separator = ", ") + " to competition (test) set")
 
 # Put everything into a single file and save like the author's code does
-allDatasets = {}
-allDatasets['train'] = trainDatasets
-allDatasets['test'] = testDatasets
-allDatasets['competition'] = competitionDatasets
-with open(dataSave, 'wb') as handle:
-     pickle.dump(allDatasets, handle)
+# allDatasets = {}
+# allDatasets['train'] = trainDatasets
+# allDatasets['test'] = testDatasets
+# allDatasets['competition'] = competitionDatasets
+# with open(dataSave, 'wb') as handle:
+#      pickle.dump(allDatasets, handle)
