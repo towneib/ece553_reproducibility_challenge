@@ -1,0 +1,122 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1130 14:41:38.386570 4037427 brain_speech_decoder.h:52] Reading fst /home/towneib/language_model/TLG.fst
+I1130 14:45:53.270010 4037427 brain_speech_decoder.h:81] Reading symbol table /home/towneib/language_model/words.txt
+/home/towneib/miniconda3/envs/ece553_speech-bci/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3190.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/home/towneib/ece553_reproducibility_challenge/src/neural_decoder/augmentations.py:170: UserWarning: Using padding='same' with even kernel lengths and odd dilation may require a zero-padded copy of the input be created (Triggered internally at ../aten/src/ATen/native/Convolution.cpp:895.)
+  return self.conv(input, weight=self.weight, groups=self.groups, padding="same")
+RUNNING IN N-GRAM MODE
+loaded LM
+['transformer24_heldout_cond0']
+Running model: transformer24_heldout_cond0_seed_0
+0.0005
+5
+day  0
+DAY WER:  0.3996282527881041
+day  1
+DAY WER:  0.401755055322396
+day  2
+DAY WER:  0.4266617155588563
+day  3
+DAY WER:  0.4149751917004962
+day  4
+DAY WER:  0.4160887656033287
+WER ACROSS DAYS:  0.4115794573643411
+SAVING VAL RESULTS FOR transformer24_heldout_cond0
+DATA SAVED SUCCESSFULLY :)
+Running model: transformer24_heldout_cond0_seed_0
+0.0005
+5
+day  0
+DAY WER:  0.4
+day  1
+DAY WER:  0.40289965661961086
+day  2
+DAY WER:  0.4214630523579651
+day  3
+DAY WER:  0.404149751917005
+day  4
+DAY WER:  0.41701340730466946
+WER ACROSS DAYS:  0.4089954780361757
+SAVING VAL RESULTS FOR transformer24_heldout_cond0
+DATA SAVED SUCCESSFULLY :)
+Running model: transformer24_heldout_cond0_seed_0
+0.0005
+5
+day  0
+DAY WER:  0.4003717472118959
+day  1
+DAY WER:  0.40518885921404046
+day  2
+DAY WER:  0.4266617155588563
+day  3
+DAY WER:  0.4118177717636446
+day  4
+DAY WER:  0.4188626907073509
+WER ACROSS DAYS:  0.41238695090439276
+SAVING VAL RESULTS FOR transformer24_heldout_cond0
+DATA SAVED SUCCESSFULLY :)
+Running model: transformer24_heldout_cond0_seed_0
+0.0005
+5
+day  0
+DAY WER:  0.4
+day  1
+DAY WER:  0.4078595955742083
+day  2
+DAY WER:  0.4184923876717416
+day  3
+DAY WER:  0.41542625169147496
+day  4
+DAY WER:  0.4160887656033287
+WER ACROSS DAYS:  0.41125645994832044
+SAVING VAL RESULTS FOR transformer24_heldout_cond0
+DATA SAVED SUCCESSFULLY :)
+Running model: transformer24_heldout_cond0_seed_0
+0.0005
+5
+day  0
+DAY WER:  0.39888475836431225
+day  1
+DAY WER:  0.40862266310568485
+day  2
+DAY WER:  0.42851838098774603
+day  3
+DAY WER:  0.41768155164636894
+day  4
+DAY WER:  0.42071197411003236
+WER ACROSS DAYS:  0.4145671834625323
+SAVING VAL RESULTS FOR transformer24_heldout_cond0
+DATA SAVED SUCCESSFULLY :)
+Running model: transformer24_heldout_cond0_seed_0
+0.0005
+5
+day  0
+DAY WER:  0.4007434944237918
+day  1
+DAY WER:  0.40747806180847007
+day  2
+DAY WER:  0.4251763832157445
+day  3
+DAY WER:  0.41362201172755975
+day  4
+DAY WER:  0.4387424872861766
+WER ACROSS DAYS:  0.4164244186046512
+SAVING VAL RESULTS FOR transformer24_heldout_cond0
+DATA SAVED SUCCESSFULLY :)
+Running model: transformer24_heldout_cond0_seed_0
+0.0005
+5
+day  0
+DAY WER:  0.4066914498141264
+day  1
+DAY WER:  0.4124380007630675
+day  2
+DAY WER:  0.42814704790196806
+day  3
+DAY WER:  0.41858367162832655
+day  4
+DAY WER:  0.4415164123901988
+WER ACROSS DAYS:  0.42078488372093026
+SAVING VAL RESULTS FOR transformer24_heldout_cond0
+DATA SAVED SUCCESSFULLY :)

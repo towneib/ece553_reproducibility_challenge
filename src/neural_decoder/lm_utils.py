@@ -4,7 +4,7 @@ from time import time
 import numpy as np
 from tqdm.notebook import trange, tqdm
 import sys
-sys.path.append('/home3/ebrahim2/language_model')
+sys.path.append('/home/towneib/language_model')
 import lm_decoder
 
 '''

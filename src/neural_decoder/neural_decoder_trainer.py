@@ -16,15 +16,15 @@ import wandb
 
 
 def trainModel(args, model):
-    
-    if len(args['wandb_id']) > 0:
+    #
+    #if len(args['wandb_id']) > 0:
         
-        wandb.init(project="Neural Decoder", entity="skaasyap-ucla", 
-                   config=dict(args), name=args['modelName'], 
-                   resume="must", id=args["wandb_id"])
-    else:
-        wandb.init(project="Neural Decoder", 
-                   entity="skaasyap-ucla", config=dict(args), name=args['modelName'])
+    #    wandb.init(project="Neural Decoder", entity="skaasyap-ucla", 
+     #              config=dict(args), name=args['modelName'], 
+     #              resume="must", id=args["wandb_id"])
+    #else:
+     #   wandb.init(project="Neural Decoder", 
+      #             entity="skaasyap-ucla", config=dict(args), name=args['modelName'])
         
     
     os.makedirs(args["outputDir"], exist_ok=True)
@@ -43,7 +43,7 @@ def trainModel(args, model):
     
     
     # Watch the model
-    wandb.watch(model, log="all")  # Logs gradients, parameters, and gradients histograms
+    #wandb.watch(model, log="all")  # Logs gradients, parameters, and gradients histograms
 
     loss_ctc = torch.nn.CTCLoss(blank=0, reduction="mean", zero_infinity=True)
     
@@ -269,6 +269,13 @@ def trainModel(args, model):
                 + f", time/batch: {(endTime - startTime)/100:>7.3f}"
             )
                 
+            with open(args["outputDir"]+"/log.txt", "a") as file:
+                file.write( f"Epoch {epoch}, ctc loss: {avgDayLoss:>7f}, cer: {cer:>7f}"
+
+                + (f", cer2: {cer2:>7f}" if have_second else "")
+
+                + f", time/batch: {(endTime - startTime)/100:>7.3f}, train_ctc_Loss: {avgTrainLoss}\n")
+
             # Log the metrics to wandb
             log_dict = {
                 "train_ctc_Loss": avgTrainLoss,
@@ -282,7 +289,7 @@ def trainModel(args, model):
             if args['consistency']:
                 log_dict['train_kl_loss'] = avgTrainKLLoss
                 
-            wandb.log(log_dict)
+            #wandb.log(log_dict)
 
         if len(testCER) > 0 and cer < np.min(testCER):
             torch.save(model.state_dict(), args["outputDir"] + "/modelWeights")
@@ -310,5 +317,5 @@ def trainModel(args, model):
             
         scheduler.step()
                     
-    wandb.finish()
+    #wandb.finish()
     return 

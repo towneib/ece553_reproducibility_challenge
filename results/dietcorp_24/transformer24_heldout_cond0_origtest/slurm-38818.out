@@ -1,0 +1,29 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1201 13:27:30.263692 2210796 brain_speech_decoder.h:52] Reading fst /home/towneib/language_model/TLG.fst
+I1201 13:31:50.177338 2210796 brain_speech_decoder.h:81] Reading symbol table /home/towneib/language_model/words.txt
+/home/towneib/miniconda3/envs/ece553_speech-bci/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3190.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/home/towneib/ece553_reproducibility_challenge/src/neural_decoder/augmentations.py:170: UserWarning: Using padding='same' with even kernel lengths and odd dilation may require a zero-padded copy of the input be created (Triggered internally at ../aten/src/ATen/native/Convolution.cpp:895.)
+  return self.conv(input, weight=self.weight, groups=self.groups, padding="same")
+RUNNING IN N-GRAM MODE
+loaded LM
+['transformer24_heldout_cond0']
+Running model: transformer24_heldout_cond0_seed_0
+0.0005
+5
+day  0
+DAY WER:  0.24795539033457248
+day  1
+DAY WER:  0.2491415490270889
+day  2
+DAY WER:  0.26438915707389526
+day  3
+DAY WER:  0.2593594948128101
+day  4
+DAY WER:  0.27184466019417475
+WER ACROSS DAYS:  0.25799418604651164
+SAVING VAL RESULTS FOR transformer24_heldout_cond0
+Traceback (most recent call last):
+  File "/home/towneib/ece553_reproducibility_challenge/pyversions/n_gram_lm_dietcorp_orig.py", line 387, in <module>
+    with open(f"{saveFolder_data}{model_name_str}_{val_save_file_updated}_TEST.pkl", "wb") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/ece553_reproducibility_challenge/results/dietcorp_24/transformer24_heldout_cond0_diecorp_results_TEST.pkl'
