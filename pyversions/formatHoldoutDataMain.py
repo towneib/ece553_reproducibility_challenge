@@ -23,7 +23,7 @@ logBoth = True # Whether you are planning to save log-normalized data
 output_type = 'phoneme' # What is output by the transformer. Other options are 'char' and 'both'
 saveData = True
 
-holdout_condition = 3 # 0 = train on 15, holdout next 5, 1 = train on 12, holdout next 8, 2 and 3 are extended version of 0 and 1, respectively, made for the '25 data
+holdout_condition = 2 # 0 = train on 15, holdout next 5, 1 = train on 12, holdout next 8, 2 and 3 are extended version of 0 and 1, respectively, made for the '25 data
 
 if server == 'towneib':
     root = '/home/towneib/ece553_reproducibility_challenge'
@@ -81,21 +81,21 @@ elif year == '25':
 
     # Skipping the days that have non switchboard, opentext, or 50-word as train or val data to be semi-consistent with the '24 data/what the paper did
     # Skipping 03.03, 04.25, and 04.28 so the test days only have switchboard train and test data like in the original paper
-    skip_days = ['10.22', '11.03', '11.04', '11.17', '11.19', '11.26', '12.03', '12.08', '12.10', '12.17', '12.29', '03.03', '04.25', '04.28'] 
+    skip_days = []#['10.22', '11.03', '11.04', '11.17', '11.19', '11.26', '12.03', '12.08', '12.10', '12.17', '12.29', '03.03', '04.25', '04.28'] 
 
     # Select which days will be heldout based on the holdout condition
     if holdout_condition == 0: # Train on 15 days, eval on 5 later ones (they aren't the exact next five because I wanted ones that were only switchboard for consistency)
         evaluation_days = ['10.20', '02.25', '03.08', '03.15', '03.17']
-        specific_testblocks = {'10.13': [5], '10.20': [-99]} # Keeping only the blocks of the val data that are switchboard, opentext, or 50-word for training -> -99 means skip the set entirely
+        specific_testblocks = {}#{'10.13': [5], '10.20': [-99]} # Keeping only the blocks of the val data that are switchboard, opentext, or 50-word for training -> -99 means skip the set entirely
     if holdout_condition == 1: # Train on 12 days, eval on 8 later ones (they aren't the exact next eight because I wanted ones that were only switchboard for consistency)
         evaluation_days = ['10.08', '10.13', '10.15', '10.20', '02.25', '03.08', '03.15', '03.17']
-        specific_testblocks = {'10.08': [-99], '10.13': [5], '10.15': [10], '10.20': [-99]} # Keeping only the blocks of the data that are switchboard for test now that these days are in the evaluation set -> -99 means skip the set entirely
+        specific_testblocks = {}#{'10.08': [-99], '10.13': [5], '10.15': [10], '10.20': [-99]} # Keeping only the blocks of the data that are switchboard for test now that these days are in the evaluation set -> -99 means skip the set entirely
     if holdout_condition == 2: # Train on 15 days, eval on condition 0 ones + the rest that are switchboard until the end
-        evaluation_days = ['10.20', '02.25', '03.08', '03.15', '03.17', '05.10', '06.14', '07.19', '07.21', '07.28', '01.10', '01.12', '03.14', '03.16', '03.30', '04.13']
-        specific_testblocks = {'10.13': [5], '10.20': [-99]}
+        evaluation_days = ['10.20', '10.22', '11.03', '11.04', '11.17', '11.19', '11.26', '12.03', '12.08', '12.10', '12.17', '12.29', '02.25', '03.03', '03.08', '03.15', '03.17', '04.25', '04.28', '05.10', '06.14', '07.19', '07.21', '07.28', '01.10', '01.12', '03.14', '03.16', '03.30', '04.13']
+        specific_testblocks = {}#{'10.13': [5], '10.20': [-99]}
     if holdout_condition == 3: # Train on 12 days, eval on condition 1 ones + the rest that are switchboard until the end
-        evaluation_days = ['10.08', '10.13', '10.15', '10.20', '02.25', '03.08', '03.15', '03.17', '05.10', '06.14', '07.19', '07.21', '07.28', '01.10', '01.12', '03.14', '03.16', '03.30', '04.13']
-        specific_testblocks = {'10.08': [-99], '10.13': [5], '10.15': [10], '10.20': [-99]}
+        evaluation_days = ['10.08', '10.13', '10.15', '10.20', '10.22', '11.03', '11.04', '11.17', '11.19', '11.26', '12.03', '12.08', '12.10', '12.17', '12.29', '02.25', '03.03', '03.08', '03.15', '03.17', '04.25', '04.28', '05.10', '06.14', '07.19', '07.21', '07.28', '01.10', '01.12', '03.14', '03.16', '03.30', '04.13']
+        specific_testblocks = {}#{'10.08': [-99], '10.13': [5], '10.15': [10], '10.20': [-99]}
 
 sessionNames.sort()
 
@@ -165,7 +165,8 @@ if year == '25':
 
             # Check for existence of the data_val.hdf5 file before executing the rest of the code
             if(not os.path.exists(dataDir + '/' + sessionNames[dayIdx] + '/data_val.hdf5')):
-                print(f"Placing {sessionNames[dayIdx]} in test/comp ({len(testDataset1['sentenceDat'])} train, 0 val)")
+                print(f"Placing {sessionNames[dayIdx]} in test/comp ({len(testDataset1['blockNums'])} train, 0 val)")
+                testDatasets.append(testDataset1)
                 continue
 
             # Check to see if the current day is in specific_blocks, update blocklist if so
@@ -176,7 +177,7 @@ if year == '25':
             testDataset = h.combine_dicts(testDataset1, testDataset2)
             testDatasets.append(testDataset)
 
-            print(f"Placing {sessionNames[dayIdx]} in test/comp ({len(testDataset1['sentenceDat'])} train, {len(testDataset2['sentenceDat'])} val)")
+            print(f"Placing {sessionNames[dayIdx]} in test/comp ({len(testDataset1['blockNums'])} train, {len(testDataset2['blockNums'])} val)")
             
         else: # If the day isn't heldout or skipped, it must be a training day
             
@@ -190,7 +191,8 @@ if year == '25':
 
             # Check for existence of the data_test.hdf5 file before executing the rest of the code
             if(not os.path.exists(dataDir + '/' + sessionNames[dayIdx] + '/data_val.hdf5')):
-                print(f"Placing {sessionNames[dayIdx]} in train ({len(trainDataset1['sentenceDat'])} train, 0 val)")
+                print(f"Placing {sessionNames[dayIdx]} in train ({len(trainDataset1['blockNums'])} train, 0 val)")
+                trainDatasets.append(trainDataset1)
                 continue
 
             # Check to see if the current day is in specific_blocks, update blocklist if so
@@ -201,7 +203,7 @@ if year == '25':
             trainDataset = h.combine_dicts(trainDataset1, trainDataset2) 
             trainDatasets.append(trainDataset)
 
-            print(f"Placing {sessionNames[dayIdx]} in train ({len(trainDataset1['sentenceDat'])} train, {len(trainDataset2['sentenceDat'])} val)")
+            print(f"Placing {sessionNames[dayIdx]} in train ({len(trainDataset1['blockNums'])} train, {len(trainDataset2['blockNums'])} val)")
 
         # For the conditions that don't use all of the remaining days, exit after adding the last evaluation day
         if (holdout_condition == 0 or holdout_condition == 1) and sessionNames[dayIdx][-5:] == evaluation_days[-1]:
