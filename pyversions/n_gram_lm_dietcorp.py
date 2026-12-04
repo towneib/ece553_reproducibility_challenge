@@ -33,7 +33,7 @@ import math
 
 from neural_decoder.tta_utils import convert_sentence, compute_lambda, clean_transcription, get_phonemes, get_data_file, reverse_dataset, get_dataloader, decode_sequence
 
-saveFolder_data = "/home/towneib/ece553_reproducibility_challenge/results/dietcorp_24/"
+saveFolder_data = "/home/towneib/ece553_reproducibility_challenge/results/"#dietcorp_24/"
 #saveFolder_transcripts = "/data/willett_data/model_transcriptions_comp/"
 
 base_dir = "/home/towneib"
@@ -180,8 +180,17 @@ def get_lm_outputs(tf_logits):
 
 def main(val, tta_mode, model_idx):
     seeds_list = [int(val)]
-
-    saveFolder_data = "/home/towneib/ece553_reproducibility_challenge/results/dietcorp_24/"
+    
+    if(int(model_idx) < 2):
+        if(tta_mode != 'baseline'):
+            saveFolder_data = "/home/towneib/ece553_reproducibility_challenge/results/dietcorp_24/"
+        else:
+            saveFolder_data = "/home/towneib/ece553_reproducibility_challenge/results/baseline_24/"
+    else:
+        if(tta_mode != 'baseline'):
+            saveFolder_data = "/home/towneib/ece553_reproducibility_challenge/results/dietcorp_25/"
+        else:
+            saveFolder_data = "/home/towneib/ece553_reproducibility_challenge/results/baseline_25/"
     #saveFolder_transcripts = "/data/willett_data/model_transcriptions_comp/"
 
     base_dir = "/home/towneib"
@@ -221,7 +230,7 @@ def main(val, tta_mode, model_idx):
     """
         #models_to_run = ['gru_held_out_
     # days_redo']
-    all_models = ['transformer24_heldout_cond0', 'transformer24_heldout_cond1']
+    all_models = ['transformer24_holdout_cond0', 'transformer24_holdout_cond1_fixed', 'transformer25_holdout_cond2', 'transformer25_holdout_cond3']
 
     idx = int(model_idx)
     models_to_run = [all_models[idx]]
@@ -231,11 +240,19 @@ def main(val, tta_mode, model_idx):
         data_file = '/home/towneib/ece553_reproducibility_challenge/24/holdout_data_cond0_log_both.pkl'
     elif idx == 1:
         data_file = '/home/towneib/ece553_reproducibility_challenge/24/holdout_data_cond1_log_both.pkl'
+    elif idx == 2:
+        data_file = '/home/towneib/ece553_reproducibility_challenge/25/holdout_data_cond2.pkl'
+    elif idx == 3:
+        data_file = '/home/towneib/ece553_reproducibility_challenge/25/holdout_data_cond3.pkl'
     else:
         data_file = None
 
     shared_output_file = 'transformer_held_out_more_dietcorp_updated'
-    val_save_file = 'dietcorp_results'
+    
+    if(tta_mode != 'baseline'):
+        val_save_file = 'dietcorp_results'
+    else:
+        val_save_file = 'baseline_results'
 
     output_file = "towneib"
     device = "cuda:0"
@@ -310,6 +327,8 @@ def main(val, tta_mode, model_idx):
             for seed in seeds_list:
                 if seed in skip_seeds:
                     continue
+
+                os.makedirs(f"{saveFolder_data}{model_name_str}_seed_{seed}", exist_ok=True)
 
                 print(f"Running model: {model_name_str}_seed_{seed}")
                 day_wer_dict[seed] = []
@@ -504,8 +523,11 @@ def main(val, tta_mode, model_idx):
                 
             if val_save_file:
                 
-                val_save_file_updated = val_save_file.replace("dietcorp", f"diet{n_augs}corp")
-                
+                if(tta_mode != 'baseline'):
+                    val_save_file_updated = val_save_file.replace("dietcorp", f"diet{n_augs}corp")
+                else:
+                    val_save_file_updated = val_save_file
+
                 print(f"SAVING VAL RESULTS FOR {model_name_str}")
                 with open(f"{saveFolder_data}{model_name_str}_seed_{seed}/{model_name_str}_{val_save_file_updated}.pkl", "wb") as f:
                     pickle.dump(day_wer_dict, f)

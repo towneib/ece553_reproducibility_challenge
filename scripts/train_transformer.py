@@ -21,12 +21,28 @@ DATA_PATHS = {
     'towneib_25_holdout_cond3': os.path.join(BASE_PATHS['towneib'], '25/holdout_data_cond3.pkl'),
     }
 
-def main(val):
+def main(val, cond):
     seed_list = [int(val)]
 
     SERVER = 'towneib'  # Change to 'leia' if needed
-    DATA_PATH_KEY = f"{SERVER}_25_holdout_cond2"  # Change to e.g., "leia_log_held_out" if needed
-    model_name_base = "transformer25_heldout_cond2"
+   
+    if(cond == '0'):
+        DATA_PATH_KEY = f"{SERVER}_24_log_holdout_cond0"
+        model_name_base = "transformer24_holdout_cond0"
+    elif(cond == '1'):
+        DATA_PATH_KEY = f"{SERVER}_24_log_holdout_cond1"
+        model_name_base = "transformer24_holdout_cond1"
+    elif(cond == '2'):
+        DATA_PATH_KEY = f"{SERVER}_25_holdout_cond2"
+        model_name_base = "transformer25_holdout_cond2"
+    elif(cond == '3'):
+        DATA_PATH_KEY = f"{SERVER}_25_holdout_cond3"
+        model_name_base = "transformer25_holdout_cond3"
+    else:
+        print("INVALID COND")
+        exit()
+    #DATA_PATH_KEY = f"{SERVER}_25_holdout_cond3"  # Change to e.g., "leia_log_held_out" if needed
+    #model_name_base = "transformer25_heldout_cond3"
 
     # === MAIN LOOP ===
     for seed in seed_list:
@@ -52,8 +68,8 @@ def main(val):
             'T5_style_pos': True,
             'nClasses': 40,
             'nClasses_2': None, # set to None if only one output head 
-            'whiteNoiseSD': 2,
-            'gaussianSmoothWidth': 20,
+            'whiteNoiseSD': 0.2,  # 2,
+            'gaussianSmoothWidth': 2, # 20,
             'constantOffsetSD': 0.05,
             'l2_decay': 1e-5,
             'input_dropout': 0.2,
@@ -133,4 +149,4 @@ def main(val):
         #trainModel_mem(args, model)
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2])

@@ -172,5 +172,7 @@ brain2text24/
 .vscode/
 notebooks/.vscode/
 pyversions/__pycache__
+24/
+25/
 'ter --no-rebase'
 
