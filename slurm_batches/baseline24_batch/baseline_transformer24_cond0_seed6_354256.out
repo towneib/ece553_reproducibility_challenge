@@ -1,0 +1,36 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1205 09:09:17.419548 552407 brain_speech_decoder.h:52] Reading fst /home/towneib/language_model/TLG.fst
+I1205 09:13:47.172741 552407 brain_speech_decoder.h:81] Reading symbol table /home/towneib/language_model/words.txt
+/home/towneib/miniconda3/envs/ece553_speech-bci/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3190.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/home/towneib/ece553_reproducibility_challenge/src/neural_decoder/augmentations.py:170: UserWarning: Using padding='same' with even kernel lengths and odd dilation may require a zero-padded copy of the input be created (Triggered internally at ../aten/src/ATen/native/Convolution.cpp:895.)
+  return self.conv(input, weight=self.weight, groups=self.groups, padding="same")
+RUNNING IN N-GRAM MODE
+loaded LM
+['transformer24_holdout_cond0']
+Running {tta_mode} mode
+Running model: transformer24_holdout_cond0_seed_6
+5
+day  0
+PyTorch peak allocated: 0.050 GiB, num_augs = 0
+PyTorch peak reserved : 0.113 GiB, num_augs = 0
+DAY WER:  0.23940520446096655
+day  1
+PyTorch peak allocated: 0.049 GiB, num_augs = 0
+PyTorch peak reserved : 0.113 GiB, num_augs = 0
+DAY WER:  0.2682182373140023
+day  2
+PyTorch peak allocated: 0.054 GiB, num_augs = 0
+PyTorch peak reserved : 0.115 GiB, num_augs = 0
+DAY WER:  0.2502784998143335
+day  3
+PyTorch peak allocated: 0.052 GiB, num_augs = 0
+PyTorch peak reserved : 0.115 GiB, num_augs = 0
+DAY WER:  0.3017591339648173
+day  4
+PyTorch peak allocated: 0.048 GiB, num_augs = 0
+PyTorch peak reserved : 0.115 GiB, num_augs = 0
+DAY WER:  0.3273231622746186
+WER ACROSS DAYS:  0.27438630490956073
+SAVING VAL RESULTS FOR transformer24_holdout_cond0
+DATA SAVED SUCCESSFULLY :)

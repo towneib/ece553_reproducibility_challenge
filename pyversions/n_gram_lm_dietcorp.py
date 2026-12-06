@@ -230,7 +230,7 @@ def main(val, tta_mode, model_idx):
     """
         #models_to_run = ['gru_held_out_
     # days_redo']
-    all_models = ['transformer24_holdout_cond0', 'transformer24_holdout_cond1_fixed', 'transformer25_holdout_cond2', 'transformer25_holdout_cond3']
+    all_models = ['transformer24_holdout_cond0', 'transformer24_holdout_cond1', 'transformer25_holdout_cond2', 'transformer25_holdout_cond3']
 
     idx = int(model_idx)
     models_to_run = [all_models[idx]]
