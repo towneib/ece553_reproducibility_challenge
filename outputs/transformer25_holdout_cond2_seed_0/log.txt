@@ -28,3 +28,7 @@ Epoch 26, ctc loss:     inf, cer: 0.743080, time/batch:  18.888, train_ctc_Loss:
 Epoch 27, ctc loss:     inf, cer: 0.700349, time/batch:  19.596, train_ctc_Loss: 1.6696587800979614
 Epoch 28, ctc loss:     inf, cer: 0.677734, time/batch:  20.311, train_ctc_Loss: 1.667508602142334
 Epoch 29, ctc loss:     inf, cer: 0.731007, time/batch:  21.019, train_ctc_Loss: 1.6785155534744263
+Epoch 30, ctc loss:     inf, cer: 0.700520, time/batch:  21.725, train_ctc_Loss: 1.6070208549499512
+Epoch 31, ctc loss:     inf, cer: 0.677289, time/batch:  22.433, train_ctc_Loss: 1.5630486011505127
+Epoch 32, ctc loss:     inf, cer: 0.682374, time/batch:  23.145, train_ctc_Loss: 1.516292691230774
+Epoch 33, ctc loss:     inf, cer: 0.697136, time/batch:  23.851, train_ctc_Loss: 1.5147240161895752
