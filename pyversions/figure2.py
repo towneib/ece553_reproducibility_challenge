@@ -7,7 +7,7 @@ from matplotlib.lines import Line2D
 
 baseDir = '/home/towneib/ece553_reproducibility_challenge/results/'
 
-year = '24'
+year = '25'
 
 dietcorpDir = baseDir + f"dietcorp_{year}/"
 baselineDir = baseDir + f"baseline_{year}/"
@@ -47,27 +47,27 @@ for cond in condList:
     adaptation_results[cond] = np.zeros((len(seedList), 7)) # Doing powers of 2 from 0 to 6 (1 to 64 adaptations)
 
     for idx, seed in enumerate(seedList):
-        with open(f"{dietcorpDir}transformer{year}_holdout_cond{cond}_seed_{seed}/transformer{year}_holdout_cond{cond}_diet64corp_results.pkl", "rb") as f:
-            dietcorp_results[cond][idx, :] = pickle.load(f)[seed]
+        # with open(f"{dietcorpDir}transformer{year}_holdout_cond{cond}_seed_{seed}/transformer{year}_holdout_cond{cond}_diet64corp_results.pkl", "rb") as f:
+        #     dietcorp_results[cond][idx, :] = pickle.load(f)[seed]
         with open(f"{baselineDir}transformer{year}_holdout_cond{cond}_seed_{seed}/transformer{year}_holdout_cond{cond}_baseline_results.pkl", "rb") as f:
             baseline_results[cond][idx, :] = pickle.load(f)[seed]
 
-        for pwr in range(0, 7):
-            with open(f"{dietcorpDir}transformer{year}_holdout_cond{cond}_seed_{seed}/transformer{year}_holdout_cond{cond}_diet{2**pwr}corp_results_all_days.pkl", "rb") as f:
-                adaptation_results[cond][idx, -(pwr + 1)] = pickle.load(f)[seed] # Fill in results such that the result for 64 is in [0] and the reuslt for 1 is in [6]
+        # for pwr in range(0, 7):
+        #     with open(f"{dietcorpDir}transformer{year}_holdout_cond{cond}_seed_{seed}/transformer{year}_holdout_cond{cond}_diet{2**pwr}corp_results_all_days.pkl", "rb") as f:
+        #         adaptation_results[cond][idx, -(pwr + 1)] = pickle.load(f)[seed] # Fill in results such that the result for 64 is in [0] and the reuslt for 1 is in [6]
 
     # Calculate the means and sems across seeds
-    dietcorp_results[cond] *= 100 # Convert into percentages
-    dietcorp_means[cond] = np.mean(dietcorp_results[cond], axis=0) # Takes average across seeds
-    dietcorp_sems[cond] = np.std(dietcorp_results[cond], axis=0)/np.sqrt(len(seedList)) # Finds SEMs across seeds
+    # dietcorp_results[cond] *= 100 # Convert into percentages
+    # dietcorp_means[cond] = np.mean(dietcorp_results[cond], axis=0) # Takes average across seeds
+    # dietcorp_sems[cond] = np.std(dietcorp_results[cond], axis=0)/np.sqrt(len(seedList)) # Finds SEMs across seeds
 
     baseline_results[cond] *= 100 # Convert into percentages
     baseline_means[cond] = np.mean(baseline_results[cond], axis=0) # Takes average across seeds
     baseline_sems[cond] = np.std(baseline_results[cond], axis=0)/np.sqrt(len(seedList)) # Finds SEMs across seeds
 
-    adaptation_results[cond] *= 100 # Convert into percentages
-    adaptation_means[cond] = np.mean(adaptation_results[cond], axis=0) # Takes average across seeds
-    adaptation_sems[cond] = np.std(adaptation_results[cond], axis=0)/np.sqrt(len(seedList)) # Finds SEMs across seeds
+    # adaptation_results[cond] *= 100 # Convert into percentages
+    # adaptation_means[cond] = np.mean(adaptation_results[cond], axis=0) # Takes average across seeds
+    # adaptation_sems[cond] = np.std(adaptation_results[cond], axis=0)/np.sqrt(len(seedList)) # Finds SEMs across seeds
 
 # From Jesse's plotting code (good sizes for papers) with some modifications
 mpl.rcParams['font.family'] = 'Arial'
@@ -87,52 +87,12 @@ mpl.rcParams['axes.spines.right'] = False
 mpl.rcParams['axes.spines.top'] = False
 
 fig = plt.figure(figsize=(5.5, 1.75), layout='constrained')
-holdout24_ax = fig.subplots(1,3)
+holdout_ax = fig.subplots(1,3)
 
 baseline_color = "#C1A4CE"
 baseline_sem_color = "#EFE8F2"
 dietcorp_color = "#B5D8A7"
 dietcorp_sem_color = "#ECF5E9"
-
-xvals = {0: range(1, 6), 1: range(1,9), 'adaptations': range(1, 8)}
-yvals = {0: [20, 25, 30, 35], 1: [25, 35, 45, 55, 65], 'adaptations': [25, 35, 45]}
-labels = {0: ['5', '13', '19', '28', '30'], 1: ['5', '12', '21', '28', '34', '40', '49', '51'], 'adaptations': ['64', '32', '16', '8', '4', '2', '1']}
-ylims = {0: [20, 35], 1: [24, 70], 'adaptations': [20, 53]}
-
-
-for cond in condList:
-    holdout24_ax[cond].plot(xvals[cond], baseline_means[cond], color=baseline_color, marker='o', markersize=3, linewidth=1)
-    holdout24_ax[cond].fill_between(xvals[cond], baseline_means[cond]-baseline_sems[cond], baseline_means[cond]+baseline_sems[cond], color=baseline_sem_color)
-    holdout24_ax[cond].plot(xvals[cond], dietcorp_means[cond], color=dietcorp_color, marker='o', markersize=3, linewidth=1)
-    holdout24_ax[cond].fill_between(xvals[cond], dietcorp_means[cond]-dietcorp_sems[cond], dietcorp_means[cond] + dietcorp_sems[cond], color=dietcorp_sem_color)
-    holdout24_ax[cond].set_xticks(ticks=xvals[cond], labels=labels[cond])
-    holdout24_ax[cond].set_yticks(ticks=yvals[cond])
-    holdout24_ax[cond].set_ylim(ylims[cond])
-    holdout24_ax[cond].tick_params(axis='both', which='both', length=0) # Turn off tick marks
-
-    holdout24_ax[cond].set_xlabel("Days since last training day")
-
-    # Change spine thickness
-    holdout24_ax[cond].spines['left'].set_linewidth(0.8)
-    holdout24_ax[cond].spines['bottom'].set_linewidth(0.8)
-
-    # For the third plot (that both conditions are plotted on)
-    holdout24_ax[2].plot(xvals['adaptations'], adaptation_means[cond], color=dietcorp_color, marker='o', markersize=3, linewidth=1)
-    holdout24_ax[2].fill_between(xvals['adaptations'], adaptation_means[cond]-adaptation_sems[cond], adaptation_means[cond]+adaptation_sems[cond], color=dietcorp_sem_color)
-
-holdout24_ax[2].set_xticks(ticks=xvals['adaptations'], labels=labels['adaptations'])
-holdout24_ax[2].set_yticks(ticks=yvals['adaptations'])
-holdout24_ax[2].set_ylim(ylims['adaptations'])
-holdout24_ax[2].tick_params(axis='both', which='both', length=0) # Turn off tick marks
-holdout24_ax[2].set_xlabel("Number of augmentations")
-holdout24_ax[2].spines['left'].set_linewidth(0.8)
-holdout24_ax[2].spines['bottom'].set_linewidth(0.8)
-
-holdout24_ax[2].plot(xvals['adaptations'], 27*np.ones(len(xvals['adaptations'])), color=baseline_color, linestyle='dashed', linewidth=1)
-holdout24_ax[2].plot(xvals['adaptations'], 50*np.ones(len(xvals['adaptations'])), color=baseline_color, linestyle='dashed', linewidth=1)
-
-holdout24_ax[2].text(1.5, 24, "5 held-out days")
-holdout24_ax[2].text(1.5, 47, "8 held-out days")
 
 # Code from Copilot to generate just a circle icon for the legend instead of one with a line through it (modified for my plot)
 dietcorp_handle = Line2D([0], [0], 
@@ -149,18 +109,66 @@ baseline_handle = Line2D([0], [0],
                        markersize=7,      # size of the circle
                        linestyle='none')   # no line
 
-holdout24_ax[0].legend([baseline_handle, dietcorp_handle], 
+xvals = {0: range(1, 6), 1: range(1,9), 'adaptations': range(1, 8)}
+yvals = {0: [20, 25, 30, 35], 1: [25, 35, 45, 55, 65], 'adaptations24': [25, 35, 45]}
+labels = {0: ['5', '13', '19', '28', '30'], 1: ['5', '12', '21', '28', '34', '40', '49', '51'], 
+          2: ['5', '7', '19', '20', '33', '35', '42', '49', '54', '56', '63', '75', '133', '139', '144', '151', '153', '192', '195', '207', '242', '277', '279', '286', '452', '454', '515', '517', '531', '545'],
+          3: ['2', '7', '9', '14', '16', '28', '29', '42', '44', '51', '58', '63', '65', '72', '84', '142', '148', '153', '160', '162', '201', '204', '216', '251', '286', '288', '295', '461', '463', '524', '526', '540', '554'],
+          'adaptations': ['64', '32', '16', '8', '4', '2', '1']}
+ylims = {0: [20, 35], 1: [24, 70], 2:[0, 100], 3:[0, 100], 'adaptations24': [20, 53]}
+
+
+for cond in condList:
+    holdout_ax[cond].plot(xvals[cond], baseline_means[cond], color=baseline_color, marker='o', markersize=3, linewidth=1)
+    holdout_ax[cond].fill_between(xvals[cond], baseline_means[cond]-baseline_sems[cond], baseline_means[cond]+baseline_sems[cond], color=baseline_sem_color)
+    # holdout_ax[cond].plot(xvals[cond], dietcorp_means[cond], color=dietcorp_color, marker='o', markersize=3, linewidth=1)
+    # holdout_ax[cond].fill_between(xvals[cond], dietcorp_means[cond]-dietcorp_sems[cond], dietcorp_means[cond] + dietcorp_sems[cond], color=dietcorp_sem_color)
+    holdout_ax[cond].set_xticks(ticks=xvals[cond], labels=labels[cond])
+    holdout_ax[cond].set_yticks(ticks=yvals[cond])
+    holdout_ax[cond].set_ylim(ylims[cond])
+    holdout_ax[cond].tick_params(axis='both', which='both', length=0) # Turn off tick marks
+
+    holdout_ax[cond].set_xlabel("Days since last training day")
+
+    # Change spine thickness
+    holdout_ax[cond].spines['left'].set_linewidth(0.8)
+    holdout_ax[cond].spines['bottom'].set_linewidth(0.8)
+
+    # For the third plot (that both conditions are plotted on)
+    # holdout_ax[2].plot(xvals['adaptations'], adaptation_means[cond], color=dietcorp_color, marker='o', markersize=3, linewidth=1)
+    # holdout_ax[2].fill_between(xvals['adaptations'], adaptation_means[cond]-adaptation_sems[cond], adaptation_means[cond]+adaptation_sems[cond], color=dietcorp_sem_color)
+
+# Specific to subplot 0
+holdout_ax[0].set_ylabel("Word error rate (%)")
+# Plotting the legend
+holdout_ax[0].legend([baseline_handle, dietcorp_handle], 
                        ['No Adaptation', 'DietCORP'], 
                        ncols=2, 
                        loc='lower center',
                        bbox_to_anchor=(0.5, 1.05),
                        frameon=False)  
-holdout24_ax[0].set_ylabel("Word error rate (%)")
 
-holdout24_ax[0].text(1, ylims[0][1], "5 held-out days")
-holdout24_ax[1].text(1, ylims[1][1], "8 held-out days")
+# Specific to subplot 2
+holdout_ax[2].set_xticks(ticks=xvals['adaptations'], labels=labels['adaptations'])
+holdout_ax[2].set_yticks(ticks=yvals[f"adaptations{year}"])
+holdout_ax[2].set_ylim(ylims[f"adaptations{year}"])
+holdout_ax[2].tick_params(axis='both', which='both', length=0) # Turn off tick marks
+holdout_ax[2].set_xlabel("Number of augmentations")
+holdout_ax[2].spines['left'].set_linewidth(0.8)
+holdout_ax[2].spines['bottom'].set_linewidth(0.8)
+
+# Final year-specific modifications
+if(year == '24'):
+    holdout_ax[2].plot(xvals['adaptations'], 27*np.ones(len(xvals['adaptations'])), color=baseline_color, linestyle='dashed', linewidth=1)
+    holdout_ax[2].plot(xvals['adaptations'], 50*np.ones(len(xvals['adaptations'])), color=baseline_color, linestyle='dashed', linewidth=1)
+
+    holdout_ax[2].text(1.5, 24, "5 held-out days")
+    holdout_ax[2].text(1.5, 47, "8 held-out days")
+
+    holdout_ax[0].text(1, ylims[0][1], "5 held-out days")
+    holdout_ax[1].text(1, ylims[1][1], "8 held-out days")
 
 
 plt.show()
-fig.savefig("./test.png")
+#fig.savefig("./test.png")
 
