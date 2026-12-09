@@ -127,7 +127,7 @@ baseline_args = {
 # corp
 corp_args = {
     'learning_rate': [5e-4], 
-    'repeats': [2], #[64, 32, 16, 8, 4, 2, 1], #'repeats': [32,16,8,4,2,1],
+    'repeats': [64, 32, 16, 8, 4, 2, 1], #'repeats': [32,16,8,4,2,1],
     'adaptation_steps': 1,
     'WN+BS': True,
     'white_noise': 0.2,
@@ -230,7 +230,7 @@ def main(val, tta_mode, model_idx):
     """
         #models_to_run = ['gru_held_out_
     # days_redo']
-    all_models = ['transformer24_holdout_cond0', 'transformer24_holdout_cond1', 'transformer25_holdout_cond2', 'transformer25_holdout_cond3']
+    all_models = ['transformer24_holdout_cond0', 'transformer24_holdout_cond1', 'transformer25_holdout_cond2', 'transformer25_holdout_cond3', 'transformer25_holdout_cond4', 'transformer25_holdout_cond5']
 
     idx = int(model_idx)
     models_to_run = [all_models[idx]]
@@ -244,6 +244,10 @@ def main(val, tta_mode, model_idx):
         data_file = '/home/towneib/ece553_reproducibility_challenge/25/holdout_data_cond2.pkl'
     elif idx == 3:
         data_file = '/home/towneib/ece553_reproducibility_challenge/25/holdout_data_cond3.pkl'
+    elif idx == 4:
+        data_file = '/home/towneib/ece553_reproducibility_challenge/25/holdout_data_cond4.pkl'
+    elif idx == 5:
+        data_file = '/home/towneib/ece553_reproducibility_challenge/25/holdout_data_cond5.pkl'
     else:
         data_file = None
 
@@ -328,7 +332,7 @@ def main(val, tta_mode, model_idx):
                 if seed in skip_seeds:
                     continue
 
-                os.makedirs(f"{saveFolder_data}{model_name_str}_seed_{seed}_test", exist_ok=True)
+                os.makedirs(f"{saveFolder_data}{model_name_str}_seed_{seed}", exist_ok=True)
 
                 print(f"Running model: {model_name_str}_seed_{seed}")
                 day_wer_dict[seed] = []
@@ -538,22 +542,22 @@ def main(val, tta_mode, model_idx):
                     val_save_file_updated = val_save_file
 
                 print(f"SAVING VAL RESULTS FOR {model_name_str}")
-                with open(f"{saveFolder_data}{model_name_str}_seed_{seed}_test/{model_name_str}_{val_save_file_updated}.pkl", "wb") as f:
+                with open(f"{saveFolder_data}{model_name_str}_seed_{seed}/{model_name_str}_{val_save_file_updated}.pkl", "wb") as f:
                     pickle.dump(day_wer_dict, f)
-                with open(f"{saveFolder_data}{model_name_str}_seed_{seed}_test/{model_name_str}_{val_save_file_updated}_all_days.pkl", "wb") as f:
+                with open(f"{saveFolder_data}{model_name_str}_seed_{seed}/{model_name_str}_{val_save_file_updated}_all_days.pkl", "wb") as f:
                     pickle.dump(total_wer_dict, f)
-                with open(f"{saveFolder_data}{model_name_str}_seed_{seed}_test/{model_name_str}_{val_save_file_updated}_mem_stats.pkl", "wb") as f:
+                with open(f"{saveFolder_data}{model_name_str}_seed_{seed}/{model_name_str}_{val_save_file_updated}_mem_stats.pkl", "wb") as f:
                     pickle.dump(mem_alloc_dict, f)
-                with open(f"{saveFolder_data}{model_name_str}_seed_{seed}_test/{model_name_str}_{val_save_file_updated}_decodes_all_days.txt", "w") as f:
+                with open(f"{saveFolder_data}{model_name_str}_seed_{seed}/{model_name_str}_{val_save_file_updated}_decodes_all_days.txt", "w") as f:
                     for decode in decoded_list_all_days:
                         f.write(decode + "\n")
-                with open(f"{saveFolder_data}{model_name_str}_seed_{seed}_test/{model_name_str}_{val_save_file_updated}_decodes_all_days.pkl", "wb") as f:
+                with open(f"{saveFolder_data}{model_name_str}_seed_{seed}/{model_name_str}_{val_save_file_updated}_decodes_all_days.pkl", "wb") as f:
                     pickle.dump(decoded_list_all_days, f)
-               # with open(f"{saveFolder_data}{model_name_str}_seed_{seed}_test/{model_name_str}_{val_save_file_updated}_transcripts.txt", "w") as f:
+               # with open(f"{saveFolder_data}{model_name_str}_seed_{seed}/{model_name_str}_{val_save_file_updated}_transcripts.txt", "w") as f:
                   #  for transcript in transcripts_all_days:
                    #     f.write(transcript + "\n")
                         
-                #with open(f"{saveFolder_data}{model_name_str}_seed_{seed}_test/{model_name_str}_{val_save_file_updated}_logits.txt", "wb") as f:
+                #with open(f"{saveFolder_data}{model_name_str}_seed_{seed}/{model_name_str}_{val_save_file_updated}_logits.txt", "wb") as f:
                  #   pickle.dump(logits_list, f)
                 #with open(f"{saveFolder_data}{model_name_str}_{val_save_file_updated}_transcripts_all_days.txt", "w") as f:
                 #    for transcript in transcripts_all_days:

@@ -175,4 +175,4 @@ pyversions/__pycache__
 24/
 25/
 'ter --no-rebase'
-
+outputs/*
