@@ -127,7 +127,7 @@ baseline_args = {
 # corp
 corp_args = {
     'learning_rate': [5e-4], 
-    'repeats': [2], #[64, 32, 16, 8, 4, 2, 1], #'repeats': [32,16,8,4,2,1],
+    'repeats': [64, 32, 16, 8, 4, 2, 1], #'repeats': [32,16,8,4,2,1],
     'adaptation_steps': 1,
     'WN+BS': True,
     'white_noise': 0.2,
@@ -332,7 +332,7 @@ def main(val, tta_mode, model_idx):
                 if seed in skip_seeds:
                     continue
 
-                os.makedirs(f"{saveFolder_data}{model_name_str}_seed_{seed}_test", exist_ok=True)
+                os.makedirs(f"{saveFolder_data}{model_name_str}_seed_{seed}", exist_ok=True)
 
                 print(f"Running model: {model_name_str}_seed_{seed}")
                 day_wer_dict[seed] = []

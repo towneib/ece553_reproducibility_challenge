@@ -67,7 +67,7 @@ def main(val, cond):
             'modelName': model_name,
             'maxDay': None,
             'restricted_days': [],
-            'patch_size': (5, 256),
+            'patch_size': (5, 512), #(5, 256),
             'dim': 384,
             'depth': 5,
             'heads': 6,
