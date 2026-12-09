@@ -19,6 +19,8 @@ DATA_PATHS = {
     'towneib_24_log_holdout_cond1': os.path.join(BASE_PATHS['towneib'], '24/holdout_data_cond1_log_both.pkl'),
     'towneib_25_holdout_cond2': os.path.join(BASE_PATHS['towneib'], '25/holdout_data_cond2.pkl'),
     'towneib_25_holdout_cond3': os.path.join(BASE_PATHS['towneib'], '25/holdout_data_cond3.pkl'),
+    'towneib_25_holdout_cond4': os.path.join(BASE_PATHS['towneib'], '25/holdout_data_cond4.pkl'),
+    'towneib_25_holdout_cond5': os.path.join(BASE_PATHS['towneib'], '25/holdout_data_cond5.pkl'),
     }
 
 def main(val, cond):
@@ -38,6 +40,12 @@ def main(val, cond):
     elif(cond == '3'):
         DATA_PATH_KEY = f"{SERVER}_25_holdout_cond3"
         model_name_base = "transformer25_holdout_cond3"
+    elif(cond == '4'):
+        DATA_PATH_KEY = f"{SERVER}_25_holdout_cond4"
+        model_name_base = "transformer25_holdout_cond4"
+    elif(cond == '5'):
+        DATA_PATH_KEY = f"{SERVER}_25_holdout_cond5"
+        model_name_base = "transformer25_holdout_cond5"
     else:
         print("INVALID COND")
         exit()
