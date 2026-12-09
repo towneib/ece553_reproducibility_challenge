@@ -23,7 +23,7 @@ logBoth = True # Whether you are planning to save log-normalized data
 output_type = 'phoneme' # What is output by the transformer. Other options are 'char' and 'both'
 saveData = True
 
-holdout_condition = 3 # 0 = train on 15, holdout next 5, 1 = train on 12, holdout next 8, 2 and 3 are extended version of 0 and 1, respectively, made for the '25 data
+holdout_condition = 4 # 0 = train on 15, holdout next 5, 1 = train on 12, holdout next 8, 2 and 3 are extended version of 0 and 1, respectively, made for the '25 data
 
 if server == 'towneib':
     root = '/home/towneib/ece553_reproducibility_challenge'
@@ -96,7 +96,9 @@ elif year == '25':
     if holdout_condition == 3: # Train on 12 days, eval on condition 1 ones + the rest that are switchboard until the end
         evaluation_days = ['10.08', '10.13', '10.15', '10.20', '10.22', '11.03', '11.04', '11.17', '11.19', '11.26', '12.03', '12.08', '12.10', '12.17', '12.29', '02.25', '03.03', '03.08', '03.15', '03.17', '04.25', '04.28', '05.10', '06.14', '07.19', '07.21', '07.28', '01.10', '01.12', '03.14', '03.16', '03.30', '04.13']
         specific_testblocks = {}#{'10.08': [-99], '10.13': [5], '10.15': [10], '10.20': [-99]}
-
+    if holdout_condition == 4: # Train up until large spike (and not including it) that we saw when only training with the 6v arrays
+            evaluation_days = ['11.26', '12.03', '12.08', '12.10', '12.17', '12.29', '02.25', '03.03', '03.08', '03.15']
+            specific_testblocks = {}#{'10.13': [5], '10.20': [-99]}
 sessionNames.sort()
 
 trainDatasets = []
