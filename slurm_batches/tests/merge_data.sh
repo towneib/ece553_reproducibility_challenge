@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=merge_data
+#SBATCH --job-name=merge_data_cond6
 #SBATCH --account=eecs553f26s001_class
 #SBATCH --mail-user=towneib@umich.edu
 #SBATCH --mail-type=BEGIN,END
