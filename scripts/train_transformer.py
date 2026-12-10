@@ -14,6 +14,10 @@ BASE_PATHS = {
     'towneib': '/home/towneib/ece553_reproducibility_challenge/',
 }
 
+SCRATCH_PATHS = {
+    'towneib': '/scratch/eecs553f26s001_class_root/eecs553f26s001_class/towneib/'
+}
+
 DATA_PATHS = {
     'towneib_24_log_holdout_cond0': os.path.join(BASE_PATHS['towneib'], '24/holdout_data_cond0_log_both.pkl'),
     'towneib_24_log_holdout_cond1': os.path.join(BASE_PATHS['towneib'], '24/holdout_data_cond1_log_both.pkl'),
@@ -21,7 +25,7 @@ DATA_PATHS = {
     'towneib_25_holdout_cond3': os.path.join(BASE_PATHS['towneib'], '25/holdout_data_cond3.pkl'),
     'towneib_25_holdout_cond4': os.path.join(BASE_PATHS['towneib'], '25/holdout_data_cond4.pkl'),
     'towneib_25_holdout_cond5': os.path.join(BASE_PATHS['towneib'], '25/holdout_data_cond5.pkl'),
-    'towneib_25_holdout_cond6': os.path.join(BASE_PATHS['towneib'], '25/holdout_data_cond6.pkl'),
+    'towneib_25_holdout_cond6': os.path.join(SCRATCH_PATHS['towneib'], 'holdout_data_cond6.pkl'),
     }
 
 def main(val, cond):

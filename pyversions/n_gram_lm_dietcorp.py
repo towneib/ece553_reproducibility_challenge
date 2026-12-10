@@ -249,7 +249,7 @@ def main(val, tta_mode, model_idx):
     elif idx == 5:
         data_file = '/home/towneib/ece553_reproducibility_challenge/25/holdout_data_cond5.pkl'
     elif idx == 6:
-        data_file = '/home/towneib/ece553_reproducibility_challenge/25/holdout_data_cond6.pkl'
+        data_file =  '/scratch/eecs553f26s001_class_root/eecs553f26s001_class/towneib/holdout_data_cond6.pkl'
     else:
         data_file = None
 
