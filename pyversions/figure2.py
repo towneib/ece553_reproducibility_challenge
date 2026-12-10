@@ -2,6 +2,7 @@ import pickle
 import numpy as np
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+from matplotlib.gridspec import GridSpec
 from matplotlib.lines import Line2D
 
 
@@ -12,13 +13,15 @@ year = '25'
 dietcorpDir = baseDir + f"dietcorp_{year}/"
 baselineDir = baseDir + f"baseline_{year}/"
 
-seedList = [0] # Seeds that I ran
+
 
 if year == '24':
     condList = [0, 1] # Condition 0 and 1 are the '24 data
+    seedList = [0, 6, 7, 8] # Seeds that I ran
 
 elif year == '25':
     condList = [5, 6] # Condition 2 and 3 are the '25 data
+    seedList = [0]
 else:
     print("INVALID YEAR")
     exit()
@@ -82,22 +85,32 @@ for cond in condList:
 # From Jesse's plotting code (good sizes for papers) with some modifications
 mpl.rcParams['font.family'] = 'Arial'
 mpl.rcParams['font.size'] = 8
-mpl.rcParams['axes.titlesize'] = 10
+mpl.rcParams['axes.titlesize'] = 10 if year=='24' else 7.5
 mpl.rcParams['axes.titleweight'] = 'bold'
 mpl.rcParams['figure.titlesize'] = 10
 mpl.rcParams['figure.titleweight'] = 'bold'
 mpl.rcParams['axes.labelsize'] = 8
 mpl.rcParams['legend.fontsize'] = 6
-mpl.rcParams['xtick.labelsize'] = 8 if year=='24' else 6.5
-mpl.rcParams['ytick.labelsize'] = 8 if year=='24' else 6.5
+mpl.rcParams['xtick.labelsize'] = 8 if year=='24' else 5.5
+mpl.rcParams['ytick.labelsize'] = 8 if year=='24' else 5.5
 mpl.rcParams['pdf.fonttype'] = 42 # May not need, is to unsure text is saved as text in PDFs
 
 # Turn off top and left lines of plot frame
 mpl.rcParams['axes.spines.right'] = False
 mpl.rcParams['axes.spines.top'] = False
 
-fig = plt.figure(figsize=(5.5, 1.75), layout='constrained')
-holdout_ax = fig.subplots(1,3)
+fig = plt.figure(figsize=(5.5, 1.75))
+
+if(year == '24'):
+    holdout_ax = fig.subplots(1,3)
+elif(year == '25'):
+    grid = GridSpec(1, 3, figure=fig, width_ratios=[5, 5, 4], height_ratios=[1])
+    holdout_ax = []
+    holdout_ax.append(fig.add_subplot(grid[0, 0]))
+    holdout_ax.append(fig.add_subplot(grid[0, 1]))
+    holdout_ax.append(fig.add_subplot(grid[0, 2]))
+
+fig.set_constrained_layout(True)
 
 baseline_color = "#C1A4CE"
 baseline_sem_color = "#EFE8F2"
@@ -119,14 +132,29 @@ baseline_handle = Line2D([0], [0],
                        markersize=7,      # size of the circle
                        linestyle='none')   # no line
 
+# Code from Copilot to generate just a circle icon for the legend instead of one with a line through it (modified for my plot)
+cond0_handle = Line2D([0], [0], 
+                       color='white',      # line color (hidden by marker)
+                       marker='o',         # circle marker
+                       markerfacecolor=dietcorp_color,  # fill color
+                       markersize=7,      # size of the circle
+                       linestyle='none')   # no line
+
+cond1_handle = Line2D([0], [0], 
+                       color='white',      # line color (hidden by marker)
+                       marker='o',         # circle marker
+                       markerfacecolor="#579140",  # fill color
+                       markersize=7,      # size of the circle
+                       linestyle='none')   # no line
+
 xvals = {0: range(1, 6), 1: range(1,9), 5: range(1, 13), 6: range(1, 16), 'adaptations': range(1, 8)}
 yvals = {0: [20, 25, 30, 35], 1: [25, 35, 45, 55, 65], 
-         5: [0, 10, 30, 50, 70, 90], 6: [0, 10, 30, 50, 70, 90], 'adaptations24': [25, 35, 45], 'adaptations25': [0, 20, 40, 60, 80]}
+         5: [0, 10, 30, 50, 70, 90], 6: [0, 10, 30, 50, 70, 90], 'adaptations24': [25, 35, 45], 'adaptations25': [0, 5, 10, 15, 20, 25, 30]}
 labels = {0: ['5', '13', '19', '28', '30'], 1: ['5', '12', '21', '28', '34', '40', '49', '51'], 
           5: ['5', '7', '19', '20', '33', '35', '42', '49', '54', '56', '63', '75'],
           6: ['2', '7', '9', '14', '16', '28', '29', '42', '44', '51', '58', '63', '65', '72', '84'],
           'adaptations': ['64', '32', '16', '8', '4', '2', '1']}
-ylims = {0: [20, 35], 1: [24, 70], 5: [0, 90], 6: [0, 90], 'adaptations24': [20, 53], 'adaptations25': [0, 100]}
+ylims = {0: [20, 35], 1: [24, 70], 5: [0, 90], 6: [0, 90], 'adaptations24': [20, 53], 'adaptations25': [0, 30]}
 
 
 for idx, cond in enumerate(condList):
@@ -146,10 +174,9 @@ for idx, cond in enumerate(condList):
     holdout_ax[idx].spines['bottom'].set_linewidth(0.8)
 
     # For the third plot (that both conditions are plotted on)
-    holdout_ax[2].plot(xvals['adaptations'], adaptation_means[cond], marker='o', markersize=3, linewidth=1, label=f"{cond}")
+    holdout_ax[2].plot(xvals['adaptations'], adaptation_means[cond], color=dietcorp_color if idx == 0 or year=='24' else "#579140", marker='o', markersize=3, linewidth=1, label=f"{cond}")
     holdout_ax[2].fill_between(xvals['adaptations'], adaptation_means[cond]-adaptation_sems[cond], adaptation_means[cond]+adaptation_sems[cond], color=dietcorp_sem_color)
 
-holdout_ax[2].legend(ncols = 2)
 # Specific to subplot 0
 holdout_ax[0].set_ylabel("Word error rate (%)")
 # Plotting the legend
@@ -183,14 +210,17 @@ if(year == '24'):
     holdout_ax[2].text(1.5, 47, "8 held-out days")
 
 if(year == '25'):
-    holdout_ax[0].text(1, ylims[condList[0]][1], "12 held-out days")
-    holdout_ax[1].text(1, ylims[condList[1]][1], "15 held-out days") 
-     
-    holdout_ax[2].plot(xvals['adaptations'], 27*np.ones(len(xvals['adaptations'])), color=baseline_color, linestyle='dashed', linewidth=1)
+    holdout_ax[0].text(1, ylims[condList[0]][1], "15 training days")
+    holdout_ax[1].text(1, ylims[condList[1]][1], "12 training days") 
 
-    holdout_ax[2].text(1.5, 17, "12 held-out days")
+    holdout_ax[2].legend([cond0_handle, cond1_handle], 
+                       ['15 training days', '12 training days'], 
+                       ncols=1, 
+                       loc='lower center',
+                       bbox_to_anchor=(0.5, 0.9),
+                       frameon=False)  
      
 
 plt.show()
-fig.savefig(f"./{condList[0]}_{condList[1]}.png")
+fig.savefig(f"./pyversions/Figures/figure2_conds{condList[0]}&{condList[1]}.pdf")
 

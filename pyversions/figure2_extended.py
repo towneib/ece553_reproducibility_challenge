@@ -12,6 +12,8 @@ year = '25'
 dietcorpDir = baseDir + f"dietcorp_{year}/"
 baselineDir = baseDir + f"baseline_{year}/"
 
+plotType = 1 # 0 for normal baseline/dietcorp comparison, 1 for comparing number of adaptations
+
 seedList = [0] # Seeds that I ran
 
 if year == '24':
@@ -94,7 +96,7 @@ mpl.rcParams['axes.spines.right'] = False
 mpl.rcParams['axes.spines.top'] = False
 
 fig = plt.figure(figsize=(5.5, 3.5), layout='constrained')
-holdout_ax = fig.subplots(4,1)
+holdout_ax = fig.subplots(2)
 
 baseline_color = "#C1A4CE"
 baseline_sem_color = "#EFE8F2"
@@ -127,54 +129,72 @@ labels = {0: ['5', '13', '19', '28', '30'], 1: ['5', '12', '21', '28', '34', '40
 ylims = {0: [20, 35], 1: [24, 70], 2: [0, 105], 5: [0, 105], 6: [0, 105], 'adaptations24': [20, 53], 'adaptations25': [0, 100]}
 
 
-for idx, cond in enumerate(condList):
-    holdout_ax[idx].plot(xvals[cond], baseline_means[cond], color=baseline_color, marker='o', markersize=3, linewidth=1)
-    holdout_ax[idx].fill_between(xvals[cond], baseline_means[cond]-baseline_sems[cond], baseline_means[cond]+baseline_sems[cond], color=baseline_sem_color)
-    holdout_ax[idx].plot(xvals[cond], dietcorp_means[cond], color=dietcorp_color, marker='o', markersize=3, linewidth=1)
-    holdout_ax[idx].fill_between(xvals[cond], dietcorp_means[cond]-dietcorp_sems[cond], dietcorp_means[cond] + dietcorp_sems[cond], color=dietcorp_sem_color)
-    holdout_ax[idx].set_xticks(ticks=xvals[cond], labels=labels[cond])
-    holdout_ax[idx].set_yticks(ticks=yvals[cond])
-    holdout_ax[idx].set_ylim(ylims[cond])
-    holdout_ax[idx].tick_params(axis='both', which='both', length=0) # Turn off tick marks
+if(plotType == 0):
+    for idx, cond in enumerate(condList):
+        holdout_ax[idx].plot(xvals[cond], baseline_means[cond], color=baseline_color, marker='o', markersize=3, linewidth=1)
+        holdout_ax[idx].fill_between(xvals[cond], baseline_means[cond]-baseline_sems[cond], baseline_means[cond]+baseline_sems[cond], color=baseline_sem_color)
+        holdout_ax[idx].plot(xvals[cond], dietcorp_means[cond], color=dietcorp_color, marker='o', markersize=3, linewidth=1)
+        holdout_ax[idx].fill_between(xvals[cond], dietcorp_means[cond]-dietcorp_sems[cond], dietcorp_means[cond] + dietcorp_sems[cond], color=dietcorp_sem_color)
+        holdout_ax[idx].set_xticks(ticks=xvals[cond], labels=labels[cond])
+        holdout_ax[idx].set_yticks(ticks=yvals[cond])
+        holdout_ax[idx].set_ylim(ylims[cond])
+        holdout_ax[idx].tick_params(axis='both', which='both', length=0) # Turn off tick marks
 
-    holdout_ax[idx].set_xlabel("Days since last training day")
+        # Change spine thickness
+        holdout_ax[idx].spines['left'].set_linewidth(0.8)
+        holdout_ax[idx].spines['bottom'].set_linewidth(0.8)
 
-    # Change spine thickness
-    holdout_ax[idx].spines['left'].set_linewidth(0.8)
-    holdout_ax[idx].spines['bottom'].set_linewidth(0.8)
+        holdout_ax[idx].set_ylabel("Word error rate (%)")
 
-    holdout_ax[idx].set_ylabel("Word error rate (%)")
+        # Plot vertical lines to mark when big jumps in time occur
+        holdout_ax[idx].plot([12.5, 12.5],[0, 105], color='black', linestyle='--', linewidth=1)
+        holdout_ax[idx].plot([17.5, 17.5],[0, 105], color='black', linestyle='--', linewidth=1)
+        holdout_ax[idx].plot([24.4, 24.5],[0, 105], color='black', linestyle='--', linewidth=1)
+        holdout_ax[idx].plot([26.5, 26.5],[0, 105], color='black', linestyle='--', linewidth=1)
 
-    # For ax 2 and 3
-    for pwr in range(0, 7):
-        holdout_ax[idx+2].plot(xvals[cond][:15], adaptation_means[pwr][cond][:15], marker='o', markersize=3, linewidth=1, label=f"{2**pwr}")
-    
-    holdout_ax[idx+2].set_xticks(ticks=xvals[cond][:15], labels=labels[cond][:15])
-    holdout_ax[idx+2].set_yticks(ticks=yvals[cond])
-    holdout_ax[idx+2].set_ylim(ylims[cond])
-    holdout_ax[idx+2].tick_params(axis='both', which='both', length=0) # Turn off tick marks
-    
+        holdout_ax[idx].set_xlim([0.5, 31])
+    # Plotting the legend
+    holdout_ax[0].legend([baseline_handle, dietcorp_handle], 
+                        ['No Adaptation', 'DietCORP'], 
+                        ncols=2, 
+                        loc='lower center',
+                        bbox_to_anchor=(0.5, 1.05),
+                        frameon=False)  
 
-    holdout_ax[idx+2].set_ylabel("Word error rate (%)")
-    holdout_ax[idx+2].set_xlabel("Days since last training day")
+elif(plotType == 1):
+    for idx, cond in enumerate(condList):
+        # For ax 2 and 3
+        for pwr in range(0, 7):
+            holdout_ax[idx].plot(xvals[cond][:15], adaptation_means[pwr][cond][:15], marker='o', markersize=3, linewidth=1, label=f"{2**pwr}")
+        
+        holdout_ax[idx].set_xticks(ticks=xvals[cond][:15], labels=labels[cond][:15])
+        holdout_ax[idx].set_yticks(ticks=yvals[cond])
+        holdout_ax[idx].set_ylim(ylims[cond])
+        holdout_ax[idx].tick_params(axis='both', which='both', length=0) # Turn off tick marks
+       
+        # Change spine thickness
+        holdout_ax[idx].spines['left'].set_linewidth(0.8)
+        holdout_ax[idx].spines['bottom'].set_linewidth(0.8)
+
+        holdout_ax[idx].set_ylabel("Word error rate (%)")
+
+        # Plot vertical lines to mark when big jumps in time occur
+        holdout_ax[idx].plot([12.5, 12.5],[0, 105], color='black', linestyle='--', linewidth=1)
+
+        holdout_ax[idx].set_xlim([0.5, 15.5])
 
 
 
+    holdout_ax[0].legend(ncols=7, loc='lower center', bbox_to_anchor=(0.5, 1.05), frameon=False)
 
-holdout_ax[2].legend(ncols=7, loc='lower center', bbox_to_anchor=(0.5, 1.05), frameon=False)
-
-# Final year-specific modifications
-if(year == '24'):
-    holdout_ax[0].text(1, ylims[condList[0]][1], "5 held-out days")
-    holdout_ax[1].text(1, ylims[condList[1]][1], "8 held-out days") 
+holdout_ax[1].set_xlabel("Days since last training day")
 
 if(year == '25'):
     holdout_ax[0].text(1, ylims[condList[0]][1], "d6v and v6v")
-    holdout_ax[1].text(1, ylims[condList[1]][1], "all arrays")
-    holdout_ax[2].text(1, ylims[condList[0]][1], "d6v and v6v")
-    holdout_ax[3].text(1, ylims[condList[1]][1], "all arrays")
-     
+    holdout_ax[1].text(1, ylims[condList[1]][1], "All arrays")  
+
+       
 
 plt.show()
-fig.savefig(f"./{condList[0]}_{condList[1]}_extended.png")
+fig.savefig(f"./pyversions/Figures/figure2_conds{condList[0]}&{condList[1]}_type{plotType}_extended.pdf")
 
