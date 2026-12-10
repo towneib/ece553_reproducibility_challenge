@@ -125,9 +125,9 @@ def idToChar(i: int) -> str:
     
 # Take in path to h5py file, list of blocks to include in loaded features, whether to log-normalize features, if data is heldout
 # The last param is important because the heldout data has a ton of parameters filled with arrays of 'None' which REALLY breaks things
-def loadFeaturesAndNormalize(sessionPath, blocklist, isHoldout):
+def loadFeaturesAndNormalize(sessionPath, blocklist, isHoldout, only_6v=True):
 
-    # Load data from .mat file
+    # Load data from .hdf5 file
     dat = load_h5py_file(sessionPath)
 
     # If blocklist == None, just use all of the blocks
@@ -150,9 +150,14 @@ def loadFeaturesAndNormalize(sessionPath, blocklist, isHoldout):
 
     # NOTE: The data is already z-score normalized based on the preceding 20 trials, so trying to do logBoth will throw runtime warnigns!!!!!!!
     for i in range(n_trials):    
-        
+
+        # Default case is to only use the two arrays in 6v, akin to the 2024 dataset. Features are ordered like they did them
         # Order: 0-63 ==> Ventral 6v Tx, 64-127 ==> Ventral 6v SBP, 128-191 ==> Dorsal 6v Tx, 192-255 ==> Dorsal 6v SBP
         features = np.concatenate([dat['neural_features'][i][:, 0:64], dat['neural_features'][i][:, 256:320], dat['neural_features'][i][:, 192:256], dat['neural_features'][i][:, 448:512]], axis = 1)
+        if(only_6v == False): # Adding all of the electrodes in based on how the dorsal 6v array was not contributing significantly to the PER based on supplemental figure 16b of Card et al., 2024
+            # I'll keep the same order as the 2024 dataset and then tack on the other arrays to the end
+            # Order: 256-319 ==> 55b Tx, 320-383 ==> 55b SBP, 384-447 ==> Area 4 Tx, 448-512 ==> Area 4 SBP
+            features = np.concatenate([features, dat['neural_features'][i][:, 128:192], dat['neural_features'][i][:, 384:448], dat['neural_features'][i][:, 64:128], dat['neural_features'][i][:, 320:384]], axis = 1)
 
         input_features.append(features)
         
@@ -223,8 +228,8 @@ def loadFeaturesAndNormalize(sessionPath, blocklist, isHoldout):
     return session_data
 
 
-def getDataset(fileName, blocklist, isHoldout, output_type="phoneme"):
-    session_data = loadFeaturesAndNormalize(fileName, blocklist, isHoldout)
+def getDataset(fileName, blocklist, isHoldout, output_type="phoneme", only_6v=True):
+    session_data = loadFeaturesAndNormalize(fileName, blocklist, isHoldout, only_6v=only_6v)
 
     allDat = []
     trueSentences = []

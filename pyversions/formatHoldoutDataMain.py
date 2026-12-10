@@ -22,8 +22,9 @@ year = '25' # Year of the competition
 logBoth = True # Whether you are planning to save log-normalized data
 output_type = 'phoneme' # What is output by the transformer. Other options are 'char' and 'both'
 saveData = True
+only_6v = True
 
-holdout_condition = 4 # 0 = train on 15, holdout next 5, 1 = train on 12, holdout next 8, 2 and 3 are extended version of 0 and 1, respectively, made for the '25 data
+holdout_condition = 6 # 0 = train on 15, holdout next 5, 1 = train on 12, holdout next 8, 2 and 3 are extended version of 0 and 1, respectively, made for the '25 data
 
 if server == 'towneib':
     root = '/home/towneib/ece553_reproducibility_challenge'
@@ -35,7 +36,7 @@ if server == 'towneib':
             dataSave = root + f'/brain2text24/data/holdout_data_cond{holdout_condition}.pkl'
     elif year == '25':
         dataDir = root + '/brain2text25/hdf5_data_final' # Directly downloaded from Dryad
-        dataSave = root + f'/brain2text25/data/holdout_data_cond{holdout_condition}.pkl'
+        dataSave = root + f'/brain2text25/data/holdout_data_cond{holdout_condition}_part2.pkl'#.pkl
 
 if output_type == 'char':
     dataSave = f"{dataSave}_char"
@@ -99,6 +100,15 @@ elif year == '25':
     if holdout_condition == 4: # Train up until large spike (and not including it) that we saw when only training with the 6v arrays
             evaluation_days = ['11.26', '12.03', '12.08', '12.10', '12.17', '12.29', '02.25', '03.03', '03.08', '03.15']
             specific_testblocks = {}#{'10.13': [5], '10.20': [-99]}
+    if holdout_condition == 5: # Cond2 but with all 256 electrodes
+        evaluation_days = ['12.08', '12.10', '12.17', '12.29', '02.25', '03.03', '03.08', '03.15', '03.17', '04.25', '04.28', '05.10', '06.14', '07.19', '07.21', '07.28', '01.10', '01.12', '03.14', '03.16', '03.30', '04.13'] #['10.20', '10.22', '11.03', '11.04', '11.17', '11.19', '11.26', '12.03'] # '12.08', '12.10', '12.17', '12.29', '02.25', '03.03', '03.08', '03.15', '03.17', '04.25', '04.28', '05.10', '06.14', '07.19', '07.21', '07.28', '01.10', '01.12', '03.14', '03.16', '03.30', '04.13']
+        specific_testblocks = {}#{'10.13': [5], '10.20': [-99]}
+        only_6v = False
+    if holdout_condition == 6: # Cond3 but wiht all 256 electrodes
+        evaluation_days = ['12.03', '12.08', '12.10', '12.17', '12.29', '02.25', '03.03', '03.08', '03.15', '03.17', '04.25', '04.28', '05.10', '06.14', '07.19', '07.21', '07.28', '01.10', '01.12', '03.14', '03.16', '03.30', '04.13']#['10.08', '10.13', '10.15', '10.20', '10.22', '11.03', '11.04', '11.17', '11.19', '11.26'] #, '12.03', '12.08', '12.10', '12.17', '12.29', '02.25', '03.03', '03.08', '03.15', '03.17', '04.25', '04.28', '05.10', '06.14', '07.19', '07.21', '07.28', '01.10', '01.12', '03.14', '03.16', '03.30', '04.13']
+        specific_testblocks = {}
+        only_6v = False
+
 sessionNames.sort()
 
 trainDatasets = []
@@ -163,7 +173,7 @@ if year == '25':
             blocklist = None
            
             # Put both train and val data for held-out days into "test (really val)" as done in the original paper.
-            testDataset1 = h2.getDataset(dataDir + '/' + sessionNames[dayIdx] + '/data_train.hdf5', blocklist, False, output_type=output_type)
+            testDataset1 = h2.getDataset(dataDir + '/' + sessionNames[dayIdx] + '/data_train.hdf5', blocklist, False, output_type=output_type, only_6v=only_6v)
 
             # Check for existence of the data_val.hdf5 file before executing the rest of the code
             if(not os.path.exists(dataDir + '/' + sessionNames[dayIdx] + '/data_val.hdf5')):
@@ -175,21 +185,21 @@ if year == '25':
             if(sessionNames[dayIdx][-5:] in specific_testblocks.keys()):
                 blockList = specific_testblocks[sessionNames[dayIdx][-5:]]
 
-            testDataset2 = h2.getDataset(dataDir + '/' + sessionNames[dayIdx] + '/data_val.hdf5', blocklist, False, output_type=output_type)
+            testDataset2 = h2.getDataset(dataDir + '/' + sessionNames[dayIdx] + '/data_val.hdf5', blocklist, False, output_type=output_type, only_6v=only_6v)
             testDataset = h.combine_dicts(testDataset1, testDataset2)
             testDatasets.append(testDataset)
 
             print(f"Placing {sessionNames[dayIdx]} in test/comp ({len(testDataset1['blockNums'])} train, {len(testDataset2['blockNums'])} val)")
             
         else: # If the day isn't heldout or skipped, it must be a training day
-            
+            continue
             trainCount += 1
 
             # Use all blocks for the data_train files (there isn't a case where we need to exclude blocks like there is for the val data)
             blocklist = None
             
             # Put both train and val data for non held-out days into train like done in the paper
-            trainDataset1 = h2.getDataset(dataDir + '/' + sessionNames[dayIdx] + '/data_train.hdf5', blocklist, False, output_type=output_type)
+            trainDataset1 = h2.getDataset(dataDir + '/' + sessionNames[dayIdx] + '/data_train.hdf5', blocklist, False, output_type=output_type, only_6v=only_6v)
 
             # Check for existence of the data_test.hdf5 file before executing the rest of the code
             if(not os.path.exists(dataDir + '/' + sessionNames[dayIdx] + '/data_val.hdf5')):
@@ -201,14 +211,14 @@ if year == '25':
             if(sessionNames[dayIdx][-5:] in specific_testblocks.keys()):
                 blockList = specific_testblocks[sessionNames[dayIdx][-5:]]
 
-            trainDataset2 = h2.getDataset(dataDir + '/' + sessionNames[dayIdx] + '/data_val.hdf5', blocklist, False, output_type=output_type)
+            trainDataset2 = h2.getDataset(dataDir + '/' + sessionNames[dayIdx] + '/data_val.hdf5', blocklist, False, output_type=output_type, only_6v=only_6v)
             trainDataset = h.combine_dicts(trainDataset1, trainDataset2) 
             trainDatasets.append(trainDataset)
 
             print(f"Placing {sessionNames[dayIdx]} in train ({len(trainDataset1['blockNums'])} train, {len(trainDataset2['blockNums'])} val)")
 
         # For the conditions that don't use all of the remaining days, exit after adding the last evaluation day
-        if (holdout_condition == 0 or holdout_condition == 1) and sessionNames[dayIdx][-5:] == evaluation_days[-1]:
+        if sessionNames[dayIdx][-5:] == evaluation_days[-1]:
             break
 
     print("Training days: ", trainCount)
@@ -234,9 +244,13 @@ for idx, val in enumerate(num_val):
 # Package up the results and save them accordingly
 if saveData == True:
     print("Saving results...")
+
     allDatasets = {}
     allDatasets['train'] = trainDatasets
-    allDatasets['test'] = testDatasets
+    allDatasets['test'] = testDatasets 
+
+    print(len(allDatasets['train']))
+    print(len(allDatasets['test']))
     with open(dataSave, 'wb') as handle:
         pickle.dump(allDatasets, handle)
 
