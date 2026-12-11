@@ -1,0 +1,6 @@
+GPUs assigned: 0
+index, name
+0, Tesla V100-PCIE-16GB
+Finished unzipping, starting to train
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1211 07:49:36.342881 886763 brain_speech_decoder.h:52] Reading fst /home/towneib/language_model/TLG.fst
