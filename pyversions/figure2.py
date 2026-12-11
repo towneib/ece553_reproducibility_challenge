@@ -13,6 +13,7 @@ year = '25'
 dietcorpDir = baseDir + f"dietcorp_{year}/"
 baselineDir = baseDir + f"baseline_{year}/"
 
+saveFig = False
 
 
 if year == '24':
@@ -21,7 +22,7 @@ if year == '24':
 
 elif year == '25':
     condList = [5, 6] # Condition 2 and 3 are the '25 data
-    seedList = [0]
+    seedList = [0, 6]
 else:
     print("INVALID YEAR")
     exit()
@@ -53,11 +54,11 @@ for cond in condList:
     adaptation_results[cond] = np.zeros((len(seedList), 7)) # Doing powers of 2 from 0 to 6 (1 to 64 adaptations)
 
     for idx, seed in enumerate(seedList):
-   
         with open(f"{dietcorpDir}transformer{year}_holdout_cond{cond}_seed_{seed}/transformer{year}_holdout_cond{cond}_diet64corp_results.pkl", "rb") as f:
             dietcorp_results[cond][idx, :] = pickle.load(f)[seed][:num_points[cond]]
-        with open(f"{baselineDir}transformer{year}_holdout_cond{cond}_seed_{seed}/transformer{year}_holdout_cond{cond}_baseline_results.pkl", "rb") as f:
-            baseline_results[cond][idx, :] = pickle.load(f)[seed][:num_points[cond]]
+        if(cond == 5 and seed == 0):
+            with open(f"{baselineDir}transformer{year}_holdout_cond{cond}_seed_{seed}/transformer{year}_holdout_cond{cond}_baseline_results.pkl", "rb") as f:
+                baseline_results[cond][idx, :] = pickle.load(f)[seed][:num_points[cond]]
 
         if(year == '25'):
             for pwr in range(0, 7):
@@ -154,7 +155,7 @@ labels = {0: ['5', '13', '19', '28', '30'], 1: ['5', '12', '21', '28', '34', '40
           5: ['5', '7', '19', '20', '33', '35', '42', '49', '54', '56', '63', '75'],
           6: ['2', '7', '9', '14', '16', '28', '29', '42', '44', '51', '58', '63', '65', '72', '84'],
           'adaptations': ['64', '32', '16', '8', '4', '2', '1']}
-ylims = {0: [20, 35], 1: [24, 70], 5: [0, 90], 6: [0, 90], 'adaptations24': [20, 53], 'adaptations25': [0, 30]}
+ylims = {0: [20, 35], 1: [24, 70], 5: [0, 90], 6: [0, 100], 'adaptations24': [20, 53], 'adaptations25': [0, 30]}
 
 
 for idx, cond in enumerate(condList):
@@ -222,5 +223,7 @@ if(year == '25'):
      
 
 plt.show()
-fig.savefig(f"./pyversions/Figures/figure2_conds{condList[0]}&{condList[1]}.pdf")
+
+if(saveFig == True):
+    fig.savefig(f"./pyversions/Figures/figure2_conds{condList[0]}&{condList[1]}.pdf")
 
