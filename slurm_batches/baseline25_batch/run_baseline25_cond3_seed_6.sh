@@ -6,7 +6,7 @@
 #SBATCH --mem=100000m
 #SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
-#SBATCH --time=00-02:00:00
+#SBATCH --time=00-03:00:00
 #SBATCH --output=./%x_%j.out
 
 eval "$(conda shell.bash hook)"

@@ -1,0 +1,983 @@
+GPUs assigned: 0
+index, name
+0, Tesla V100-PCIE-16GB
+Finished unzipping, starting to train
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1210 15:18:41.633189 1602513 brain_speech_decoder.h:52] Reading fst /home/towneib/language_model/TLG.fst
+I1210 15:22:58.296360 1602513 brain_speech_decoder.h:81] Reading symbol table /home/towneib/language_model/words.txt
+/home/towneib/miniconda3/envs/ece553_speech-bci/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3190.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/home/towneib/ece553_reproducibility_challenge/src/neural_decoder/augmentations.py:170: UserWarning: Using padding='same' with even kernel lengths and odd dilation may require a zero-padded copy of the input be created (Triggered internally at ../aten/src/ATen/native/Convolution.cpp:895.)
+  return self.conv(input, weight=self.weight, groups=self.groups, padding="same")
+RUNNING IN N-GRAM MODE
+loaded LM
+['transformer25_holdout_cond6']
+Running {tta_mode} mode
+Running model: transformer25_holdout_cond6_seed_6
+0.0005
+33
+day  0
+PyTorch peak allocated: 1.528 GiB, num_augs = 64
+PyTorch peak reserved : 7.754 GiB, num_augs = 64
+DAY WER:  0.10233766233766234
+day  1
+PyTorch peak allocated: 2.205 GiB, num_augs = 64
+PyTorch peak reserved : 7.754 GiB, num_augs = 64
+DAY WER:  0.13386524822695037
+day  2
+PyTorch peak allocated: 3.158 GiB, num_augs = 64
+PyTorch peak reserved : 7.760 GiB, num_augs = 64
+DAY WER:  0.10658482142857142
+day  3
+PyTorch peak allocated: 1.969 GiB, num_augs = 64
+PyTorch peak reserved : 7.773 GiB, num_augs = 64
+DAY WER:  0.0974124809741248
+day  4
+PyTorch peak allocated: 1.902 GiB, num_augs = 64
+PyTorch peak reserved : 7.773 GiB, num_augs = 64
+DAY WER:  0.0754414125200642
+day  5
+PyTorch peak allocated: 1.732 GiB, num_augs = 64
+PyTorch peak reserved : 7.773 GiB, num_augs = 64
+DAY WER:  0.1095679012345679
+day  6
+PyTorch peak allocated: 2.146 GiB, num_augs = 64
+PyTorch peak reserved : 7.773 GiB, num_augs = 64
+DAY WER:  0.034926470588235295
+day  7
+PyTorch peak allocated: 1.305 GiB, num_augs = 64
+PyTorch peak reserved : 7.775 GiB, num_augs = 64
+DAY WER:  0.05150753768844221
+day  8
+PyTorch peak allocated: 2.774 GiB, num_augs = 64
+PyTorch peak reserved : 7.775 GiB, num_augs = 64
+DAY WER:  0.042682926829268296
+day  9
+PyTorch peak allocated: 2.528 GiB, num_augs = 64
+PyTorch peak reserved : 12.236 GiB, num_augs = 64
+DAY WER:  0.7877629063097514
+day  10
+PyTorch peak allocated: 3.982 GiB, num_augs = 64
+PyTorch peak reserved : 8.553 GiB, num_augs = 64
+DAY WER:  0.988480526604498
+day  11
+PyTorch peak allocated: 3.061 GiB, num_augs = 64
+PyTorch peak reserved : 8.553 GiB, num_augs = 64
+DAY WER:  1.0
+day  12
+PyTorch peak allocated: 3.577 GiB, num_augs = 64
+PyTorch peak reserved : 8.553 GiB, num_augs = 64
+DAY WER:  1.0
+day  13
+PyTorch peak allocated: 1.113 GiB, num_augs = 64
+PyTorch peak reserved : 8.553 GiB, num_augs = 64
+DAY WER:  1.0
+day  14
+PyTorch peak allocated: 3.422 GiB, num_augs = 64
+PyTorch peak reserved : 8.553 GiB, num_augs = 64
+DAY WER:  1.0
+day  15
+PyTorch peak allocated: 2.158 GiB, num_augs = 64
+PyTorch peak reserved : 8.553 GiB, num_augs = 64
+DAY WER:  1.0
+day  16
+PyTorch peak allocated: 0.673 GiB, num_augs = 64
+PyTorch peak reserved : 8.553 GiB, num_augs = 64
+DAY WER:  1.0
+day  17
+PyTorch peak allocated: 3.189 GiB, num_augs = 64
+PyTorch peak reserved : 8.553 GiB, num_augs = 64
+DAY WER:  1.0
+day  18
+PyTorch peak allocated: 3.574 GiB, num_augs = 64
+PyTorch peak reserved : 9.166 GiB, num_augs = 64
+DAY WER:  1.0
+day  19
+PyTorch peak allocated: 3.715 GiB, num_augs = 64
+PyTorch peak reserved : 13.387 GiB, num_augs = 64
+DAY WER:  1.0
+day  20
+PyTorch peak allocated: 1.173 GiB, num_augs = 64
+PyTorch peak reserved : 13.389 GiB, num_augs = 64
+DAY WER:  1.0
+day  21
+PyTorch peak allocated: 2.573 GiB, num_augs = 64
+PyTorch peak reserved : 13.389 GiB, num_augs = 64
+DAY WER:  1.0
+day  22
+PyTorch peak allocated: 2.037 GiB, num_augs = 64
+PyTorch peak reserved : 13.389 GiB, num_augs = 64
+DAY WER:  1.0
+day  23
+PyTorch peak allocated: 1.370 GiB, num_augs = 64
+PyTorch peak reserved : 13.389 GiB, num_augs = 64
+DAY WER:  1.0
+day  24
+PyTorch peak allocated: 0.988 GiB, num_augs = 64
+PyTorch peak reserved : 13.391 GiB, num_augs = 64
+DAY WER:  1.0
+day  25
+PyTorch peak allocated: 2.651 GiB, num_augs = 64
+PyTorch peak reserved : 13.391 GiB, num_augs = 64
+DAY WER:  1.0
+day  26
+PyTorch peak allocated: 3.373 GiB, num_augs = 64
+PyTorch peak reserved : 13.391 GiB, num_augs = 64
+DAY WER:  1.0
+day  27
+PyTorch peak allocated: 1.825 GiB, num_augs = 64
+PyTorch peak reserved : 13.391 GiB, num_augs = 64
+DAY WER:  1.0
+day  28
+PyTorch peak allocated: 2.917 GiB, num_augs = 64
+PyTorch peak reserved : 13.391 GiB, num_augs = 64
+DAY WER:  1.0
+day  29
+PyTorch peak allocated: 1.965 GiB, num_augs = 64
+PyTorch peak reserved : 13.391 GiB, num_augs = 64
+DAY WER:  1.0
+day  30
+PyTorch peak allocated: 2.950 GiB, num_augs = 64
+PyTorch peak reserved : 13.391 GiB, num_augs = 64
+DAY WER:  1.0
+day  31
+PyTorch peak allocated: 7.658 GiB, num_augs = 64
+PyTorch peak reserved : 13.391 GiB, num_augs = 64
+DAY WER:  1.0
+day  32
+PyTorch peak allocated: 2.246 GiB, num_augs = 64
+PyTorch peak reserved : 13.391 GiB, num_augs = 64
+DAY WER:  1.0
+WER ACROSS DAYS:  0.7736115163894562
+SAVING VAL RESULTS FOR transformer25_holdout_cond6
+DATA SAVED SUCCESSFULLY :)
+Running model: transformer25_holdout_cond6_seed_6
+0.0005
+33
+day  0
+PyTorch peak allocated: 0.800 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  0.09974025974025974
+day  1
+PyTorch peak allocated: 1.139 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  0.1320921985815603
+day  2
+PyTorch peak allocated: 1.623 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  0.11607142857142858
+day  3
+PyTorch peak allocated: 1.019 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  0.1095890410958904
+day  4
+PyTorch peak allocated: 0.984 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  0.07865168539325842
+day  5
+PyTorch peak allocated: 0.901 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  0.11651234567901235
+day  6
+PyTorch peak allocated: 1.115 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  0.051470588235294115
+day  7
+PyTorch peak allocated: 0.686 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  0.5125628140703518
+day  8
+PyTorch peak allocated: 1.431 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  0.943089430894309
+day  9
+PyTorch peak allocated: 1.305 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  0.9993626513702996
+day  10
+PyTorch peak allocated: 2.034 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  1.0
+day  11
+PyTorch peak allocated: 1.571 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  1.0
+day  12
+PyTorch peak allocated: 1.830 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  1.0
+day  13
+PyTorch peak allocated: 0.590 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  1.0
+day  14
+PyTorch peak allocated: 1.755 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  1.0
+day  15
+PyTorch peak allocated: 1.121 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  1.0
+day  16
+PyTorch peak allocated: 0.365 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  1.0
+day  17
+PyTorch peak allocated: 1.637 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  1.0
+day  18
+PyTorch peak allocated: 1.829 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  1.0
+day  19
+PyTorch peak allocated: 1.902 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  1.0
+day  20
+PyTorch peak allocated: 0.622 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  1.0
+day  21
+PyTorch peak allocated: 1.327 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  1.0
+day  22
+PyTorch peak allocated: 1.054 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  1.0
+day  23
+PyTorch peak allocated: 0.719 GiB, num_augs = 32
+PyTorch peak reserved : 13.391 GiB, num_augs = 32
+DAY WER:  1.0
+day  24
+PyTorch peak allocated: 0.527 GiB, num_augs = 32
+PyTorch peak reserved : 13.393 GiB, num_augs = 32
+DAY WER:  1.0
+day  25
+PyTorch peak allocated: 1.365 GiB, num_augs = 32
+PyTorch peak reserved : 13.393 GiB, num_augs = 32
+DAY WER:  1.0
+day  26
+PyTorch peak allocated: 1.731 GiB, num_augs = 32
+PyTorch peak reserved : 13.393 GiB, num_augs = 32
+DAY WER:  1.0
+day  27
+PyTorch peak allocated: 0.946 GiB, num_augs = 32
+PyTorch peak reserved : 13.393 GiB, num_augs = 32
+DAY WER:  1.0
+day  28
+PyTorch peak allocated: 1.496 GiB, num_augs = 32
+PyTorch peak reserved : 13.393 GiB, num_augs = 32
+DAY WER:  1.0
+day  29
+PyTorch peak allocated: 1.018 GiB, num_augs = 32
+PyTorch peak reserved : 13.393 GiB, num_augs = 32
+DAY WER:  1.0
+day  30
+PyTorch peak allocated: 1.519 GiB, num_augs = 32
+PyTorch peak reserved : 13.393 GiB, num_augs = 32
+DAY WER:  1.0
+day  31
+PyTorch peak allocated: 3.890 GiB, num_augs = 32
+PyTorch peak reserved : 13.393 GiB, num_augs = 32
+DAY WER:  1.0
+day  32
+PyTorch peak allocated: 1.163 GiB, num_augs = 32
+PyTorch peak reserved : 13.393 GiB, num_augs = 32
+DAY WER:  1.0
+WER ACROSS DAYS:  0.8028645073436436
+SAVING VAL RESULTS FOR transformer25_holdout_cond6
+DATA SAVED SUCCESSFULLY :)
+Running model: transformer25_holdout_cond6_seed_6
+0.0005
+33
+day  0
+PyTorch peak allocated: 0.434 GiB, num_augs = 16
+PyTorch peak reserved : 13.393 GiB, num_augs = 16
+DAY WER:  0.10597402597402597
+day  1
+PyTorch peak allocated: 0.611 GiB, num_augs = 16
+PyTorch peak reserved : 13.393 GiB, num_augs = 16
+DAY WER:  0.13297872340425532
+day  2
+PyTorch peak allocated: 0.857 GiB, num_augs = 16
+PyTorch peak reserved : 13.393 GiB, num_augs = 16
+DAY WER:  0.10825892857142858
+day  3
+PyTorch peak allocated: 0.551 GiB, num_augs = 16
+PyTorch peak reserved : 13.393 GiB, num_augs = 16
+DAY WER:  0.1111111111111111
+day  4
+PyTorch peak allocated: 0.527 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  0.07704654895666131
+day  5
+PyTorch peak allocated: 0.487 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  0.11342592592592593
+day  6
+PyTorch peak allocated: 0.596 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  0.03308823529411765
+day  7
+PyTorch peak allocated: 0.376 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  0.07537688442211055
+day  8
+PyTorch peak allocated: 0.760 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  0.036585365853658534
+day  9
+PyTorch peak allocated: 0.692 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  0.7673677501593371
+day  10
+PyTorch peak allocated: 1.070 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  0.986286341195831
+day  11
+PyTorch peak allocated: 0.829 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  12
+PyTorch peak allocated: 0.966 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  13
+PyTorch peak allocated: 0.330 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  14
+PyTorch peak allocated: 0.925 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  15
+PyTorch peak allocated: 0.598 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  16
+PyTorch peak allocated: 0.213 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  17
+PyTorch peak allocated: 0.865 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  18
+PyTorch peak allocated: 0.965 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  19
+PyTorch peak allocated: 0.999 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  20
+PyTorch peak allocated: 0.342 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  21
+PyTorch peak allocated: 0.709 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  22
+PyTorch peak allocated: 0.564 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  23
+PyTorch peak allocated: 0.394 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  24
+PyTorch peak allocated: 0.296 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  25
+PyTorch peak allocated: 0.725 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  26
+PyTorch peak allocated: 0.914 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  27
+PyTorch peak allocated: 0.506 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  28
+PyTorch peak allocated: 0.792 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  29
+PyTorch peak allocated: 0.551 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  30
+PyTorch peak allocated: 0.800 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  31
+PyTorch peak allocated: 2.010 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+day  32
+PyTorch peak allocated: 0.623 GiB, num_augs = 16
+PyTorch peak reserved : 13.400 GiB, num_augs = 16
+DAY WER:  1.0
+WER ACROSS DAYS:  0.7737087831922965
+SAVING VAL RESULTS FOR transformer25_holdout_cond6
+DATA SAVED SUCCESSFULLY :)
+Running model: transformer25_holdout_cond6_seed_6
+0.0005
+33
+day  0
+PyTorch peak allocated: 0.252 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  0.10441558441558442
+day  1
+PyTorch peak allocated: 0.342 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  0.1400709219858156
+day  2
+PyTorch peak allocated: 0.472 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  0.12109375
+day  3
+PyTorch peak allocated: 0.315 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  0.1050228310502283
+day  4
+PyTorch peak allocated: 0.304 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  0.08346709470304976
+day  5
+PyTorch peak allocated: 0.285 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  0.125
+day  6
+PyTorch peak allocated: 0.336 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  0.05330882352941176
+day  7
+PyTorch peak allocated: 0.224 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  0.11055276381909548
+day  8
+PyTorch peak allocated: 0.418 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  0.07520325203252033
+day  9
+PyTorch peak allocated: 0.387 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  0.9024856596558317
+day  10
+PyTorch peak allocated: 0.576 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  0.9720241360394953
+day  11
+PyTorch peak allocated: 0.458 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  0.9932088285229203
+day  12
+PyTorch peak allocated: 0.525 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  13
+PyTorch peak allocated: 0.204 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  14
+PyTorch peak allocated: 0.506 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  15
+PyTorch peak allocated: 0.339 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  16
+PyTorch peak allocated: 0.137 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  17
+PyTorch peak allocated: 0.472 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  18
+PyTorch peak allocated: 0.522 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  19
+PyTorch peak allocated: 0.542 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  20
+PyTorch peak allocated: 0.210 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  21
+PyTorch peak allocated: 0.394 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  22
+PyTorch peak allocated: 0.319 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  0.9988235294117647
+day  23
+PyTorch peak allocated: 0.232 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  24
+PyTorch peak allocated: 0.183 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  25
+PyTorch peak allocated: 0.402 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  26
+PyTorch peak allocated: 0.502 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  27
+PyTorch peak allocated: 0.290 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  28
+PyTorch peak allocated: 0.438 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  29
+PyTorch peak allocated: 0.312 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  30
+PyTorch peak allocated: 0.443 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  31
+PyTorch peak allocated: 1.070 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+day  32
+PyTorch peak allocated: 0.351 GiB, num_augs = 8
+PyTorch peak reserved : 13.414 GiB, num_augs = 8
+DAY WER:  1.0
+WER ACROSS DAYS:  0.7804688259896897
+SAVING VAL RESULTS FOR transformer25_holdout_cond6
+DATA SAVED SUCCESSFULLY :)
+Running model: transformer25_holdout_cond6_seed_6
+0.0005
+33
+day  0
+PyTorch peak allocated: 0.159 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  0.10441558441558442
+day  1
+PyTorch peak allocated: 0.210 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  0.14627659574468085
+day  2
+PyTorch peak allocated: 0.281 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  0.11941964285714286
+day  3
+PyTorch peak allocated: 0.196 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  0.1202435312024353
+day  4
+PyTorch peak allocated: 0.184 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  0.09550561797752809
+day  5
+PyTorch peak allocated: 0.171 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  0.11805555555555555
+day  6
+PyTorch peak allocated: 0.207 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  0.029411764705882353
+day  7
+PyTorch peak allocated: 0.143 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  0.11306532663316583
+day  8
+PyTorch peak allocated: 0.256 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  0.05894308943089431
+day  9
+PyTorch peak allocated: 0.232 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  0.8604206500956023
+day  10
+PyTorch peak allocated: 0.336 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  0.9791552386176632
+day  11
+PyTorch peak allocated: 0.274 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  0.9966044142614601
+day  12
+PyTorch peak allocated: 0.310 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  13
+PyTorch peak allocated: 0.129 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  14
+PyTorch peak allocated: 0.299 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  15
+PyTorch peak allocated: 0.208 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  16
+PyTorch peak allocated: 0.096 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  17
+PyTorch peak allocated: 0.280 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  0.9992625368731564
+day  18
+PyTorch peak allocated: 0.311 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  19
+PyTorch peak allocated: 0.321 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  20
+PyTorch peak allocated: 0.131 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  21
+PyTorch peak allocated: 0.239 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  22
+PyTorch peak allocated: 0.201 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  23
+PyTorch peak allocated: 0.146 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  24
+PyTorch peak allocated: 0.118 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  25
+PyTorch peak allocated: 0.244 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  26
+PyTorch peak allocated: 0.299 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  0.9992732558139535
+day  27
+PyTorch peak allocated: 0.177 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  28
+PyTorch peak allocated: 0.261 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  29
+PyTorch peak allocated: 0.196 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  30
+PyTorch peak allocated: 0.266 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  31
+PyTorch peak allocated: 0.595 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+day  32
+PyTorch peak allocated: 0.211 GiB, num_augs = 4
+PyTorch peak reserved : 13.416 GiB, num_augs = 4
+DAY WER:  1.0
+WER ACROSS DAYS:  0.7793259410563175
+SAVING VAL RESULTS FOR transformer25_holdout_cond6
+DATA SAVED SUCCESSFULLY :)
+Running model: transformer25_holdout_cond6_seed_6
+0.0005
+33
+day  0
+PyTorch peak allocated: 0.115 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.09974025974025974
+day  1
+PyTorch peak allocated: 0.139 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.1453900709219858
+day  2
+PyTorch peak allocated: 0.179 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.12555803571428573
+day  3
+PyTorch peak allocated: 0.132 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.1202435312024353
+day  4
+PyTorch peak allocated: 0.128 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.07945425361155699
+day  5
+PyTorch peak allocated: 0.121 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.12345679012345678
+day  6
+PyTorch peak allocated: 0.139 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.04595588235294118
+day  7
+PyTorch peak allocated: 0.103 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.09673366834170855
+day  8
+PyTorch peak allocated: 0.164 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.056910569105691054
+day  9
+PyTorch peak allocated: 0.152 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.8011472275334608
+day  10
+PyTorch peak allocated: 0.212 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.9643444871091608
+day  11
+PyTorch peak allocated: 0.177 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.9637804187889077
+day  12
+PyTorch peak allocated: 0.196 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.9606003752345216
+day  13
+PyTorch peak allocated: 0.094 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.9720101781170484
+day  14
+PyTorch peak allocated: 0.190 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.9742990654205608
+day  15
+PyTorch peak allocated: 0.139 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+day  16
+PyTorch peak allocated: 0.077 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.9990539262062441
+day  17
+PyTorch peak allocated: 0.180 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+day  18
+PyTorch peak allocated: 0.195 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+day  19
+PyTorch peak allocated: 0.201 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+day  20
+PyTorch peak allocated: 0.097 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+day  21
+PyTorch peak allocated: 0.155 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+day  22
+PyTorch peak allocated: 0.134 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.9988235294117647
+day  23
+PyTorch peak allocated: 0.106 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+day  24
+PyTorch peak allocated: 0.090 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+day  25
+PyTorch peak allocated: 0.158 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+day  26
+PyTorch peak allocated: 0.189 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+day  27
+PyTorch peak allocated: 0.126 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  0.9988789237668162
+day  28
+PyTorch peak allocated: 0.169 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+day  29
+PyTorch peak allocated: 0.132 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+day  30
+PyTorch peak allocated: 0.172 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+day  31
+PyTorch peak allocated: 0.368 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+day  32
+PyTorch peak allocated: 0.143 GiB, num_augs = 2
+PyTorch peak reserved : 13.416 GiB, num_augs = 2
+DAY WER:  1.0
+WER ACROSS DAYS:  0.7716661803326524
+SAVING VAL RESULTS FOR transformer25_holdout_cond6
+DATA SAVED SUCCESSFULLY :)
+Running model: transformer25_holdout_cond6_seed_6
+0.0005
+33
+day  0
+PyTorch peak allocated: 0.093 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.0987012987012987
+day  1
+PyTorch peak allocated: 0.110 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.1595744680851064
+day  2
+PyTorch peak allocated: 0.135 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.13504464285714285
+day  3
+PyTorch peak allocated: 0.123 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.1506849315068493
+day  4
+PyTorch peak allocated: 0.113 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.10674157303370786
+day  5
+PyTorch peak allocated: 0.094 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.1396604938271605
+day  6
+PyTorch peak allocated: 0.106 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.05514705882352941
+day  7
+PyTorch peak allocated: 0.101 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.157035175879397
+day  8
+PyTorch peak allocated: 0.124 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.09959349593495935
+day  9
+PyTorch peak allocated: 0.116 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.8393881453154876
+day  10
+PyTorch peak allocated: 0.153 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.9747668678003292
+day  11
+PyTorch peak allocated: 0.131 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.9739671760045274
+day  12
+PyTorch peak allocated: 0.143 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.974671669793621
+day  13
+PyTorch peak allocated: 0.079 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.9787955894826124
+day  14
+PyTorch peak allocated: 0.140 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.9813084112149533
+day  15
+PyTorch peak allocated: 0.106 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.9992987377279102
+day  16
+PyTorch peak allocated: 0.067 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+day  17
+PyTorch peak allocated: 0.134 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+day  18
+PyTorch peak allocated: 0.143 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.999054820415879
+day  19
+PyTorch peak allocated: 0.146 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  0.9986175115207373
+day  20
+PyTorch peak allocated: 0.081 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+day  21
+PyTorch peak allocated: 0.120 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+day  22
+PyTorch peak allocated: 0.104 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+day  23
+PyTorch peak allocated: 0.085 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+day  24
+PyTorch peak allocated: 0.081 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+day  25
+PyTorch peak allocated: 0.121 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+day  26
+PyTorch peak allocated: 0.137 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+day  27
+PyTorch peak allocated: 0.096 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+day  28
+PyTorch peak allocated: 0.128 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+day  29
+PyTorch peak allocated: 0.103 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+day  30
+PyTorch peak allocated: 0.130 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+day  31
+PyTorch peak allocated: 0.243 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+day  32
+PyTorch peak allocated: 0.110 GiB, num_augs = 1
+PyTorch peak reserved : 13.416 GiB, num_augs = 1
+DAY WER:  1.0
+WER ACROSS DAYS:  0.7791800408520572
+SAVING VAL RESULTS FOR transformer25_holdout_cond6
+DATA SAVED SUCCESSFULLY :)
+Removing unzipped data
+All done :)
