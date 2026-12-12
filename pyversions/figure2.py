@@ -8,27 +8,34 @@ from matplotlib.lines import Line2D
 
 baseDir = '/home/towneib/ece553_reproducibility_challenge/results/'
 
-year = '25'
+year = '24'
 
 dietcorpDir = baseDir + f"dietcorp_{year}/"
 baselineDir = baseDir + f"baseline_{year}/"
 
-saveFig = False
+saveFig = True
 
+seedList = {0: [0, 6, 7, 8],
+            1: [0, 6, 7, 8],
+            2: [0, 6, 7, 8],
+            3: [0, 7, 8],
+            5: [0, 6],
+            6: [0, 6] }
 
 if year == '24':
     condList = [0, 1] # Condition 0 and 1 are the '24 data
-    seedList = [0, 6, 7, 8] # Seeds that I ran
 
 elif year == '25':
-    condList = [5, 6] # Condition 2 and 3 are the '25 data
-    seedList = [0, 6]
+    condList = [2, 3] # Condition 2 and 3 are the '25 data
+
 else:
     print("INVALID YEAR")
     exit()
 
 num_points = {0: 5,
               1: 8,
+              2: 12,
+              3: 15,
               5: 12,
               6: 15} # The number of evaluation days by condition -> Just recreating the 2024 data in this figure with a small extension
 
@@ -48,40 +55,41 @@ adaptation_sems = {cond: np.zeros(7) for cond in condList}
 
 # Just plotting dietcorp with 64 augmentations for the dietcorp vs baseline plots like in the original paper
 for cond in condList:
-    dietcorp_results[cond] = np.zeros((len(seedList), num_points[cond])) # Array is number of seeds x number of eval days
+    dietcorp_results[cond] = np.zeros((len(seedList[cond]), num_points[cond])) # Array is number of seeds x number of eval days
     baseline_results[cond] = np.zeros_like(dietcorp_results[cond])
 
-    adaptation_results[cond] = np.zeros((len(seedList), 7)) # Doing powers of 2 from 0 to 6 (1 to 64 adaptations)
+    adaptation_results[cond] = np.zeros((len(seedList[cond]), 7)) # Doing powers of 2 from 0 to 6 (1 to 64 adaptations)
 
-    for idx, seed in enumerate(seedList):
+    for idx, seed in enumerate(seedList[cond]):
+
         with open(f"{dietcorpDir}transformer{year}_holdout_cond{cond}_seed_{seed}/transformer{year}_holdout_cond{cond}_diet64corp_results.pkl", "rb") as f:
             dietcorp_results[cond][idx, :] = pickle.load(f)[seed][:num_points[cond]]
-        if(cond == 5 and seed == 0):
-            with open(f"{baselineDir}transformer{year}_holdout_cond{cond}_seed_{seed}/transformer{year}_holdout_cond{cond}_baseline_results.pkl", "rb") as f:
-                baseline_results[cond][idx, :] = pickle.load(f)[seed][:num_points[cond]]
+    
+        with open(f"{baselineDir}transformer{year}_holdout_cond{cond}_seed_{seed}/transformer{year}_holdout_cond{cond}_baseline_results.pkl", "rb") as f:
+            baseline_results[cond][idx, :] = pickle.load(f)[seed][:num_points[cond]]
 
         if(year == '25'):
             for pwr in range(0, 7):
                 with open(f"{dietcorpDir}transformer{year}_holdout_cond{cond}_seed_{seed}/transformer{year}_holdout_cond{cond}_diet{2**pwr}corp_results.pkl", "rb") as f:
                     adaptation_results[cond][idx, -(pwr + 1)] += np.mean(pickle.load(f)[seed][:num_points[cond]]) # Fill in results such that the result for 64 is in [0] and the result for 1 is in [6]
         elif(year == '24'):
-             for pwr in range(0, 7):
+            for pwr in range(0, 7):
                 with open(f"{dietcorpDir}transformer{year}_holdout_cond{cond}_seed_{seed}/transformer{year}_holdout_cond{cond}_diet{2**pwr}corp_results_all_days.pkl", "rb") as f:
                     adaptation_results[cond][idx, -(pwr + 1)] = pickle.load(f)[seed] # Fill in results such that the result for 64 is in [0] and the reuslt for 1 is in [6]
-            
+        
     # Calculate the means and sems across seeds
     dietcorp_results[cond] *= 100 # Convert into percentages
     dietcorp_means[cond] = np.mean(dietcorp_results[cond], axis=0) # Takes average across seeds
-    dietcorp_sems[cond] = np.std(dietcorp_results[cond], axis=0)/np.sqrt(len(seedList)) # Finds SEMs across seeds
+    dietcorp_sems[cond] = np.std(dietcorp_results[cond], axis=0)/np.sqrt(len(seedList[cond])) # Finds SEMs across seeds
 
     baseline_results[cond] *= 100 # Convert into percentages
     baseline_means[cond] = np.mean(baseline_results[cond], axis=0) # Takes average across seeds
-    baseline_sems[cond] = np.std(baseline_results[cond], axis=0)/np.sqrt(len(seedList)) # Finds SEMs across seeds
+    baseline_sems[cond] = np.std(baseline_results[cond], axis=0)/np.sqrt(len(seedList[cond])) # Finds SEMs across seeds
 
 
     adaptation_results[cond] *= 100 # Convert into percentages
     adaptation_means[cond] = np.mean(adaptation_results[cond], axis=0) # Takes average across seeds
-    adaptation_sems[cond] = np.std(adaptation_results[cond], axis=0)/np.sqrt(len(seedList)) # Finds SEMs across seeds
+    adaptation_sems[cond] = np.std(adaptation_results[cond], axis=0)/np.sqrt(len(seedList[cond])) # Finds SEMs across seeds
 
 # From Jesse's plotting code (good sizes for papers) with some modifications
 mpl.rcParams['font.family'] = 'Arial'
@@ -148,14 +156,16 @@ cond1_handle = Line2D([0], [0],
                        markersize=7,      # size of the circle
                        linestyle='none')   # no line
 
-xvals = {0: range(1, 6), 1: range(1,9), 5: range(1, 13), 6: range(1, 16), 'adaptations': range(1, 8)}
-yvals = {0: [20, 25, 30, 35], 1: [25, 35, 45, 55, 65], 
-         5: [0, 10, 30, 50, 70, 90], 6: [0, 10, 30, 50, 70, 90], 'adaptations24': [25, 35, 45], 'adaptations25': [0, 5, 10, 15, 20, 25, 30]}
+xvals = {0: range(1, 6), 1: range(1,9), 2: range(1, 13), 3: range(1, 16), 5: range(1, 13), 6: range(1, 16), 'adaptations': range(1, 8)}
+yvals = {0: [20, 25, 30, 35], 1: [25, 35, 45, 55, 65], 2: [10, 25, 40, 55, 70, 85, 100], 3: [10, 25, 40, 55, 70, 85, 100],
+         5: [0, 10, 30, 50, 70, 90], 6: [0, 10, 30, 50, 70, 90], 'adaptations24': [25, 35, 45], 'adaptations25': [40, 50, 60, 70, 80]}
 labels = {0: ['5', '13', '19', '28', '30'], 1: ['5', '12', '21', '28', '34', '40', '49', '51'], 
+          2: ['5', '7', '19', '20', '33', '35', '42', '49', '54', '56', '63', '75'],
+          3: ['2', '7', '9', '14', '16', '28', '29', '42', '44', '51', '58', '63', '65', '72', '84'],
           5: ['5', '7', '19', '20', '33', '35', '42', '49', '54', '56', '63', '75'],
           6: ['2', '7', '9', '14', '16', '28', '29', '42', '44', '51', '58', '63', '65', '72', '84'],
           'adaptations': ['64', '32', '16', '8', '4', '2', '1']}
-ylims = {0: [20, 35], 1: [24, 70], 5: [0, 90], 6: [0, 100], 'adaptations24': [20, 53], 'adaptations25': [0, 30]}
+ylims = {0: [20, 35], 1: [24, 70], 2: [10, 105], 3: [10, 105], 5: [0, 100], 6: [0, 100], 'adaptations24': [20, 53], 'adaptations25': [40, 80]}
 
 
 for idx, cond in enumerate(condList):
@@ -176,7 +186,7 @@ for idx, cond in enumerate(condList):
 
     # For the third plot (that both conditions are plotted on)
     holdout_ax[2].plot(xvals['adaptations'], adaptation_means[cond], color=dietcorp_color if idx == 0 or year=='24' else "#579140", marker='o', markersize=3, linewidth=1, label=f"{cond}")
-    holdout_ax[2].fill_between(xvals['adaptations'], adaptation_means[cond]-adaptation_sems[cond], adaptation_means[cond]+adaptation_sems[cond], color=dietcorp_sem_color)
+    holdout_ax[2].fill_between(xvals['adaptations'], adaptation_means[cond]-adaptation_sems[cond], adaptation_means[cond]+adaptation_sems[cond], color=dietcorp_sem_color if idx == 0 or year=='24' else "#8BB279")
 
 # Specific to subplot 0
 holdout_ax[0].set_ylabel("Word error rate (%)")

@@ -1,0 +1,1 @@
+Cond3 seed 6 failed miserably during training. While a log.txt file did not save for it or cond3 seed 0 for some reason, when looking at the trainingStats file the values for seed 0 closely match those of other seeds/conditions that were trained while the ones for seed 6 are incredibly high and reach 100% at some point for the CER.

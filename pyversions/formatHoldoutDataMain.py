@@ -24,7 +24,7 @@ output_type = 'phoneme' # What is output by the transformer. Other options are '
 saveData = True
 only_6v = True
 
-holdout_condition = 6 # 0 = train on 15, holdout next 5, 1 = train on 12, holdout next 8, 2 and 3 are extended version of 0 and 1, respectively, made for the '25 data
+holdout_condition = 7 # 0 = train on 15, holdout next 5, 1 = train on 12, holdout next 8, 2 and 3 are extended version of 0 and 1, respectively, made for the '25 data
 
 if server == 'towneib':
     root = '/home/towneib/ece553_reproducibility_challenge'
@@ -36,7 +36,7 @@ if server == 'towneib':
             dataSave = root + f'/brain2text24/data/holdout_data_cond{holdout_condition}.pkl'
     elif year == '25':
         dataDir = root + '/brain2text25/hdf5_data_final' # Directly downloaded from Dryad
-        dataSave = root + f'/brain2text25/data/holdout_data_cond{holdout_condition}_part2.pkl'#.pkl
+        dataSave = root + f'/brain2text25/data/holdout_data_cond{holdout_condition}_part1.pkl'#.pkl
 
 if output_type == 'char':
     dataSave = f"{dataSave}_char"
@@ -108,7 +108,10 @@ elif year == '25':
         evaluation_days = ['12.03', '12.08', '12.10', '12.17', '12.29', '02.25', '03.03', '03.08', '03.15', '03.17', '04.25', '04.28', '05.10', '06.14', '07.19', '07.21', '07.28', '01.10', '01.12', '03.14', '03.16', '03.30', '04.13']#['10.08', '10.13', '10.15', '10.20', '10.22', '11.03', '11.04', '11.17', '11.19', '11.26'] #, '12.03', '12.08', '12.10', '12.17', '12.29', '02.25', '03.03', '03.08', '03.15', '03.17', '04.25', '04.28', '05.10', '06.14', '07.19', '07.21', '07.28', '01.10', '01.12', '03.14', '03.16', '03.30', '04.13']
         specific_testblocks = {}
         only_6v = False
-
+    if holdout_condition == 7: # Adding 2 more training days so freq words is in the training dataset
+        evaluation_days = ['11.03', '11.04', '11.17', '11.19', '11.26', '12.03'] #['12.08', '12.10', '12.17', '12.29', '02.25', '03.03', '03.08', '03.15', '03.17', '04.25', '04.28', '05.10', '06.14', '07.19', '07.21', '07.28', '01.10', '01.12', '03.14', '03.16', '03.30', '04.13']
+        specific_testblocks = {}
+        only_6v = True
 sessionNames.sort()
 
 trainDatasets = []
@@ -192,7 +195,7 @@ if year == '25':
             print(f"Placing {sessionNames[dayIdx]} in test/comp ({len(testDataset1['blockNums'])} train, {len(testDataset2['blockNums'])} val)")
             
         else: # If the day isn't heldout or skipped, it must be a training day
-            continue
+            # continue
             trainCount += 1
 
             # Use all blocks for the data_train files (there isn't a case where we need to exclude blocks like there is for the val data)
